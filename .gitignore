@@ -1,0 +1,24 @@
+# Brainstorming workspace
+.superpowers/
+
+# Remember workspace
+.remember/
+
+# Node / Next.js (for when implementation begins)
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env*.local
+*.log
+.DS_Store
+
+# Build / coverage
+coverage/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
