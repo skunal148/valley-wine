@@ -22,3 +22,14 @@ build/
 # IDE
 .vscode/
 .idea/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Prisma dev database
+prisma/*.db
+prisma/*.db-journal
+
+# Test artifacts
+test-results/
+playwright-report/
