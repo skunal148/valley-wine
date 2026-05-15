@@ -1,0 +1,15 @@
+import type { ReactNode } from "react";
+import { cn } from "@/lib/cn";
+
+export function Container({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div
+      className={cn(
+        "mx-auto w-full max-w-container px-margin-mobile md:px-margin-desktop",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+}
