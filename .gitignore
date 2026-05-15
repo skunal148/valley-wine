@@ -33,3 +33,7 @@ prisma/*.db-journal
 # Test artifacts
 test-results/
 playwright-report/
+
+# Verification screenshots
+_verify/
+_verify-screenshots.mjs
