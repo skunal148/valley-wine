@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Libre_Caslon_Text, Hanken_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { AgeGate } from "@/components/ui/AgeGate";
+import { PageTransition } from "@/components/ui/PageTransition.client";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 const display = Libre_Caslon_Text({
@@ -25,7 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`dark ${display.variable} ${body.variable}`}>
       <body className="bg-surface font-sans text-on-surface antialiased">
-        {children}
+        <PageTransition>{children}</PageTransition>
         <AgeGate />
         <Analytics />
       </body>
