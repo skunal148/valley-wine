@@ -1,4 +1,5 @@
-// TODO(R3-3): replace this stub with the real focus-trap modal restyled to the dark/oak palette.
+import { AgeGateClient } from "./AgeGateClient";
+
 export function AgeGate() {
-  return null;
+  return <AgeGateClient />;
 }
