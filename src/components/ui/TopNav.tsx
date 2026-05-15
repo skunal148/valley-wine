@@ -4,8 +4,6 @@ import { MobileMenu } from "./MobileMenu.client";
 
 const NAV_LINKS: { label: string; href: string }[] = [
   { label: "Collections", href: "/collections" },
-  { label: "Wine", href: "/collections?category=WINE" },
-  { label: "Spirits", href: "/collections?category=SPIRIT" },
   { label: "Heritage", href: "/heritage" },
 ];
 
