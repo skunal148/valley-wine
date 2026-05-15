@@ -1,6 +1,6 @@
 import { buildMetadata } from "@/lib/seo/metadata";
 import { Container } from "@/components/ui/Container";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 
 export const metadata = buildMetadata({
   title: "Check your inbox",

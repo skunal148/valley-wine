@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 import { Container } from "@/components/ui/Container";
 
 export default function ReserveLayout({ children }: { children: ReactNode }) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { ReserveStepper } from "@/components/ui/ReserveStepper";

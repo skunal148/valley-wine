@@ -57,3 +57,35 @@ html {
     scroll-behavior: auto !important;
   }
 }
+
+/* View Transitions API — subtle blur fade across route changes.
+   Falls back to instant navigation in browsers that don't support it. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 150ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  ::view-transition-old(root) {
+    animation-name: vws-fade-blur-out;
+  }
+  ::view-transition-new(root) {
+    animation-name: vws-fade-blur-in;
+  }
+  @keyframes vws-fade-blur-out {
+    to {
+      opacity: 0;
+      filter: blur(8px);
+    }
+  }
+  @keyframes vws-fade-blur-in {
+    from {
+      opacity: 0;
+      filter: blur(8px);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+}

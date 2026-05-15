@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 import { getReservationById } from "@/lib/db/reservations";
 import { buildMetadata } from "@/lib/seo/metadata";
 import store from "@/content/store.json";
