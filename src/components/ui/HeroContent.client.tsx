@@ -1,0 +1,68 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import { Button } from "./Button";
+
+interface CTA {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  kicker: string;
+  headline: string;
+  subhead: string;
+  primaryCta: CTA;
+  secondaryCta: CTA;
+}
+
+export function HeroContent({ kicker, headline, subhead, primaryCta, secondaryCta }: Props) {
+  const reduce = useReducedMotion();
+  const item = reduce
+    ? { initial: false as const, animate: { opacity: 1, y: 0 } }
+    : {
+        initial: { opacity: 0, y: 16 },
+        animate: { opacity: 1, y: 0 },
+      };
+  const transition = (delay: number) =>
+    reduce ? { duration: 0 } : { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] as const };
+
+  return (
+    <div className="mx-auto max-w-2xl text-center">
+      <motion.span
+        {...item}
+        transition={transition(0)}
+        className="inline-flex items-center rounded-sm border border-secondary px-4 py-1.5 text-label-caps uppercase text-secondary"
+      >
+        {kicker}
+      </motion.span>
+      <motion.h1
+        {...item}
+        transition={transition(0.15)}
+        id="hero-headline"
+        className="mt-8 font-display text-display-lg-mobile leading-[1.1] md:text-display-lg"
+      >
+        {headline}
+      </motion.h1>
+      <motion.p
+        {...item}
+        transition={transition(0.3)}
+        className="mx-auto mt-6 max-w-xl text-body-lg text-on-surface-variant"
+      >
+        {subhead}
+      </motion.p>
+      <motion.div
+        {...item}
+        transition={transition(0.45)}
+        className="mt-10 flex flex-wrap justify-center gap-4"
+      >
+        <Button href={primaryCta.href} variant="primary">
+          {primaryCta.label}
+        </Button>
+        <Button href={secondaryCta.href} variant="ghost">
+          {secondaryCta.label}
+        </Button>
+      </motion.div>
+    </div>
+  );
+}

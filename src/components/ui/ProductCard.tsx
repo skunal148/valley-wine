@@ -29,7 +29,7 @@ export function ProductCard({ product, showCategory = false }: Props) {
           alt={product.name}
           fill
           sizes="(min-width: 1280px) 20vw, (min-width: 768px) 33vw, 50vw"
-          className="object-contain p-10 transition-transform duration-500 group-hover:scale-105"
+          className="object-contain p-10 transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-105"
         />
       </div>
       <div className="mt-6 text-center">
