@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  name          String
+  category      String   // WINE | SPIRIT | BEER | OTHER
+  subcategory   String?
+  region        String?
+  vintage       Int?
+  volumeMl      Int
+  priceCents    Int
+  story         String
+  notes         String   // JSON-encoded string[]
+  heroPhoto     String
+  detailPhotos  String   // JSON-encoded string[]
+  featured      Boolean  @default(false)
+  available     Boolean  @default(true)
+  sortIndex     Int      @default(0)
+  tastingNose   String?
+  tastingPalate String?
+  tastingFinish String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  reservations  Reservation[]
+
+  @@index([featured])
+  @@index([category])
+}
+
+model Reservation {
+  id           String    @id @default(cuid())
+  productId    String
+  product      Product   @relation(fields: [productId], references: [id])
+  customerName String
+  email        String
+  phone        String
+  pickupWindow String
+  notes        String?
+  status       String    @default("PENDING")
+  staffNotes   String?
+  emailQueued  Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  confirmedAt  DateTime?
+  pickedUpAt   DateTime?
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model AdminUser {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  role      String   @default("STAFF")
+  createdAt DateTime @default(now())
+}
