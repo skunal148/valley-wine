@@ -1,0 +1,17 @@
+{
+  "name": "Valley Wine & Spirits",
+  "addressLine1": "380 N Main St",
+  "city": "Naugatuck",
+  "state": "CT",
+  "zip": "06770",
+  "phone": "(203) 729-3648",
+  "phoneTel": "+12037293648",
+  "email": "",
+  "hours": [
+    { "days": "Mon – Tue", "open": "8:00 AM", "close": "9:00 PM" },
+    { "days": "Wed – Sat", "open": "8:00 AM", "close": "10:00 PM" },
+    { "days": "Sunday", "open": "10:00 AM", "close": "6:00 PM" }
+  ],
+  "mapEmbedUrl": "https://www.google.com/maps?q=380+N+Main+St,+Naugatuck,+CT+06770&output=embed",
+  "social": { "instagram": "", "facebook": "" }
+}

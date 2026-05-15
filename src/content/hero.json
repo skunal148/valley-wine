@@ -1,0 +1,21 @@
+{
+  "kicker": "SINCE 1942",
+  "headline": "Hand-picked, since 1942.",
+  "subhead": "A neighborhood cellar in Naugatuck. Thirty bottles, each chosen with intention.",
+  "primaryCta": { "label": "Explore collections", "href": "/collections" },
+  "secondaryCta": { "label": "Our heritage", "href": "/heritage" },
+  "featuredSection": {
+    "eyebrow": "THIS WEEK'S POUR",
+    "headline": "Featured bottles.",
+    "subhead": "A rotating handful, hand-picked by the team."
+  },
+  "heritageSection": {
+    "eyebrow": "OUR STORY",
+    "headline": "Walk in. Talk to us.",
+    "body": "We don't carry everything. We carry what we like. Come in and we'll find you something."
+  },
+  "visitSection": {
+    "eyebrow": "VISIT US",
+    "headline": "380 N Main St, Naugatuck."
+  }
+}
