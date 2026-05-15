@@ -68,7 +68,7 @@ export function AgeGateClient() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="age-gate-title"
-      className="fixed inset-0 z-[10000] grid place-items-center bg-surface-container-lowest/95 backdrop-blur-md p-6 text-on-surface"
+      className="bg-surface-container-lowest/95 fixed inset-0 z-[10000] grid place-items-center p-6 text-on-surface backdrop-blur-md"
     >
       <div className="max-w-md text-center">
         <p className="text-label-caps uppercase text-secondary">A quick check</p>
@@ -96,7 +96,7 @@ export function AgeGateClient() {
             No, take me away
           </a>
         </div>
-        <p className="mt-6 text-label-caps uppercase text-on-surface-variant/70">
+        <p className="text-on-surface-variant/70 mt-6 text-label-caps uppercase">
           Please drink responsibly. We do not sell to anyone under 21.
         </p>
       </div>

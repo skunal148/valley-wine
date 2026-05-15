@@ -54,9 +54,7 @@ export default async function AdminReservationPage({
               </Link>
             </dd>
             <dt className="text-on-surface-variant">Pickup</dt>
-            <dd className="text-on-surface">
-              {PICKUP_LABEL[r.pickupWindow] ?? r.pickupWindow}
-            </dd>
+            <dd className="text-on-surface">{PICKUP_LABEL[r.pickupWindow] ?? r.pickupWindow}</dd>
             <dt className="text-on-surface-variant">Email</dt>
             <dd>
               <a

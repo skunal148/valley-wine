@@ -10,7 +10,7 @@ export default function PrivacyPage() {
   return (
     <>
       <TopNav />
-      <main className="bg-surface text-on-surface py-section-sm md:py-section">
+      <main className="bg-surface py-section-sm text-on-surface md:py-section">
         <Container>
           <article className="mx-auto max-w-prose space-y-6 text-body-lg text-on-surface-variant">
             <h1 className="font-display text-headline-md text-on-surface md:text-display-lg-mobile">

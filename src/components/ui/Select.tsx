@@ -19,11 +19,7 @@ export const Select = forwardRef<HTMLSelectElement, Props>(function Select(
     <div className="relative">
       <select
         ref={ref}
-        className={cn(
-          underlineInputClass,
-          "cursor-pointer pr-8 appearance-none",
-          className,
-        )}
+        className={cn(underlineInputClass, "cursor-pointer appearance-none pr-8", className)}
         {...rest}
       >
         {options.map((o) => (
@@ -34,7 +30,7 @@ export const Select = forwardRef<HTMLSelectElement, Props>(function Select(
       </select>
       <svg
         aria-hidden
-        className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 h-4 w-4 text-on-surface-variant"
+        className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-on-surface-variant"
         viewBox="0 0 20 20"
         fill="currentColor"
       >

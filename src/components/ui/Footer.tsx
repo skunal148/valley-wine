@@ -83,7 +83,7 @@ export function Footer() {
             </ul>
           </nav>
         </div>
-        <p className="mt-12 text-label-caps uppercase text-on-surface-variant/70">
+        <p className="text-on-surface-variant/70 mt-12 text-label-caps uppercase">
           Please drink responsibly. We do not sell to anyone under 21.
         </p>
       </Container>

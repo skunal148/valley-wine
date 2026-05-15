@@ -18,9 +18,7 @@ export default async function AdminListPage({
 }) {
   const { status } = await searchParams;
   const filter =
-    status && (VALID as string[]).includes(status)
-      ? { status: status as ReservationStatus }
-      : {};
+    status && (VALID as string[]).includes(status) ? { status: status as ReservationStatus } : {};
   const rows = await listReservations(filter);
 
   return (

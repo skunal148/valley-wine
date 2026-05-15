@@ -1,9 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test.beforeEach(async ({ context }) => {
-  await context.addCookies([
-    { name: "vws_age_ok", value: "1", domain: "localhost", path: "/" },
-  ]);
+  await context.addCookies([{ name: "vws_age_ok", value: "1", domain: "localhost", path: "/" }]);
 });
 
 test("/collections shows products and filters by category", async ({ page }) => {

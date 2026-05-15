@@ -16,7 +16,7 @@ export default function VisitPage() {
   return (
     <>
       <TopNav />
-      <main className="bg-surface text-on-surface py-section-sm md:py-section">
+      <main className="bg-surface py-section-sm text-on-surface md:py-section">
         <Container>
           <SectionHeading
             eyebrow="VISIT US"

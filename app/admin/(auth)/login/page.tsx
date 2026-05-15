@@ -51,13 +51,7 @@ export default async function AdminLoginPage({ searchParams }: Props) {
           )}
           <form action={action} className="mt-8 space-y-6">
             <Field label="Admin email" htmlFor="email" required>
-              <UnderlineInput
-                id="email"
-                name="email"
-                type="email"
-                required
-                autoComplete="email"
-              />
+              <UnderlineInput id="email" name="email" type="email" required autoComplete="email" />
             </Field>
             <Button type="submit" variant="primary" className="w-full">
               Email me a sign-in link

@@ -21,7 +21,10 @@ export function AdminLayout({
       <header className="border-b border-outline-variant bg-surface-container py-4">
         <Container>
           <div className="flex items-center justify-between gap-4">
-            <Link href="/admin" className="font-display text-headline-sm leading-none text-on-surface">
+            <Link
+              href="/admin"
+              className="font-display text-headline-sm leading-none text-on-surface"
+            >
               Valley Wine &amp; Spirits · Admin
             </Link>
             <div className="flex items-center gap-4 text-label-caps uppercase">

@@ -24,7 +24,7 @@ export const metadata = buildMetadata({});
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`dark ${display.variable} ${body.variable}`}>
-      <body className="bg-surface text-on-surface font-sans antialiased">
+      <body className="bg-surface font-sans text-on-surface antialiased">
         {children}
         <AgeGate />
         <Analytics />

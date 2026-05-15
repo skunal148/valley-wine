@@ -1,9 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test.beforeEach(async ({ context }) => {
-  await context.addCookies([
-    { name: "vws_age_ok", value: "1", domain: "localhost", path: "/" },
-  ]);
+  await context.addCookies([{ name: "vws_age_ok", value: "1", domain: "localhost", path: "/" }]);
 });
 
 test("happy-path reservation through 3 steps to confirmation", async ({ page }) => {
@@ -70,9 +68,7 @@ test("dedupes a re-submit within 5 minutes (API)", async ({ request }) => {
 
 test("empty /reserve shows empty state", async ({ browser }) => {
   const context = await browser.newContext();
-  await context.addCookies([
-    { name: "vws_age_ok", value: "1", domain: "localhost", path: "/" },
-  ]);
+  await context.addCookies([{ name: "vws_age_ok", value: "1", domain: "localhost", path: "/" }]);
   const page = await context.newPage();
   await page.goto("/reserve");
   // EmptyCart includes "Pick a bottle first." headline.

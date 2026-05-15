@@ -1,7 +1,11 @@
 import { setStatusAction } from "@/app/admin/actions";
 
 const ACTIONS = [
-  { label: "Confirm", value: "CONFIRMED", tone: "bg-secondary-container text-on-secondary-container" },
+  {
+    label: "Confirm",
+    value: "CONFIRMED",
+    tone: "bg-secondary-container text-on-secondary-container",
+  },
   { label: "Picked up", value: "PICKED_UP", tone: "bg-secondary text-on-secondary" },
   { label: "Cancel", value: "CANCELLED", tone: "bg-error-container text-on-error-container" },
   { label: "No-show", value: "NO_SHOW", tone: "bg-surface-container-high text-on-surface" },

@@ -35,24 +35,24 @@ Inherited from the user-provided `DESIGN.md`. Summarized here so the implementat
 
 **Palette (Material 3-style design tokens, mapped to CSS variables):**
 
-| Token | Hex | Usage |
-|---|---|---|
-| `--surface` | `#121412` | Page background, primary base |
-| `--surface-container-lowest` | `#0d0f0d` | Deepest layer (e.g., modal scrims) |
-| `--surface-container-low` | `#1a1c1a` | Slightly elevated surface |
-| `--surface-container` | `#1f201e` | Cards, panels |
-| `--surface-container-high` | `#292a29` | Hover / focused surface |
-| `--surface-container-highest` | `#343533` | Top tier surface |
-| `--surface-bright` | `#383938` | Brightest surface in tonal palette |
-| `--on-surface` | `#e3e2e0` | Primary text |
-| `--on-surface-variant` | `#c4c7c7` | Secondary text |
-| `--outline` | `#8e9192` | Borders, dividers |
-| `--outline-variant` | `#444748` | Subtle borders |
-| `--primary` | `#c8c6c5` | Inverse / paper-white actions, contrast |
-| `--secondary` | `#fdb96b` | Oak/copper — primary CTA, headlines accent, price |
-| `--secondary-container` | `#7a4a00` | Hover/pressed oak |
-| `--tertiary` | `#ebc078` | Amber — hover state, subtle highlights |
-| `--tertiary-container` | `#1b1000` | Deep amber background tint |
+| Token                         | Hex       | Usage                                             |
+| ----------------------------- | --------- | ------------------------------------------------- |
+| `--surface`                   | `#121412` | Page background, primary base                     |
+| `--surface-container-lowest`  | `#0d0f0d` | Deepest layer (e.g., modal scrims)                |
+| `--surface-container-low`     | `#1a1c1a` | Slightly elevated surface                         |
+| `--surface-container`         | `#1f201e` | Cards, panels                                     |
+| `--surface-container-high`    | `#292a29` | Hover / focused surface                           |
+| `--surface-container-highest` | `#343533` | Top tier surface                                  |
+| `--surface-bright`            | `#383938` | Brightest surface in tonal palette                |
+| `--on-surface`                | `#e3e2e0` | Primary text                                      |
+| `--on-surface-variant`        | `#c4c7c7` | Secondary text                                    |
+| `--outline`                   | `#8e9192` | Borders, dividers                                 |
+| `--outline-variant`           | `#444748` | Subtle borders                                    |
+| `--primary`                   | `#c8c6c5` | Inverse / paper-white actions, contrast           |
+| `--secondary`                 | `#fdb96b` | Oak/copper — primary CTA, headlines accent, price |
+| `--secondary-container`       | `#7a4a00` | Hover/pressed oak                                 |
+| `--tertiary`                  | `#ebc078` | Amber — hover state, subtle highlights            |
+| `--tertiary-container`        | `#1b1000` | Deep amber background tint                        |
 
 Stitch's `DESIGN.md` references the human-readable name "The Oak (#C58940)" and "The Amber (#E5BA73)"; we use the technical token values (`#fdb96b`, `#ebc078`) directly since they're what the Stitch HTML actually applies. Both ranges are visually equivalent.
 
@@ -64,16 +64,16 @@ Stitch's `DESIGN.md` references the human-readable name "The Oak (#C58940)" and 
 
 Type scale (from `DESIGN.md`):
 
-| Token | Family | Size / Line | Letter spacing |
-|---|---|---|---|
-| `display-lg` | Libre Caslon Text 400 | 64 / 1.1 | -0.02em |
-| `display-lg-mobile` | Libre Caslon Text 400 | 40 / 1.2 | — |
-| `headline-md` | Libre Caslon Text 400 | 32 / 1.3 | — |
-| `headline-sm` | Libre Caslon Text 400 | 24 / 1.4 | — |
-| `body-lg` | Hanken Grotesk 400 | 18 / 1.6 | — |
-| `body-md` | Hanken Grotesk 400 | 16 / 1.6 | — |
-| `label-caps` | Hanken Grotesk 600 | 12 / 1.2 | 0.1em (uppercase) |
-| `button` | Hanken Grotesk 500 | 14 / 1.0 | 0.05em |
+| Token               | Family                | Size / Line | Letter spacing    |
+| ------------------- | --------------------- | ----------- | ----------------- |
+| `display-lg`        | Libre Caslon Text 400 | 64 / 1.1    | -0.02em           |
+| `display-lg-mobile` | Libre Caslon Text 400 | 40 / 1.2    | —                 |
+| `headline-md`       | Libre Caslon Text 400 | 32 / 1.3    | —                 |
+| `headline-sm`       | Libre Caslon Text 400 | 24 / 1.4    | —                 |
+| `body-lg`           | Hanken Grotesk 400    | 18 / 1.6    | —                 |
+| `body-md`           | Hanken Grotesk 400    | 16 / 1.6    | —                 |
+| `label-caps`        | Hanken Grotesk 600    | 12 / 1.2    | 0.1em (uppercase) |
+| `button`            | Hanken Grotesk 500    | 14 / 1.0    | 0.05em            |
 
 **Spacing & layout:**
 
@@ -208,7 +208,7 @@ Inherits the "Legacy in Every Drop" hero. Adapted to Valley's "neighborhood cell
 - Body paragraph: the existing `story` field from `products.json` (~40 words).
 - Price: `$XX.XX` in `secondary` (oak) at `headline-md` size with `/ 750ml` in `body-md on-surface-variant`.
 - **Tasting Profile** section (`label-caps` header). Three rows: `Nose`, `Palate`, `Finish`. Each row is a 2-column key/value (key in `label-caps`, value in `body-md`).
-  - For products that don't have separate Nose/Palate/Finish (most wines in the current catalog have a single `story` field), we render a single combined "Notes" row with the existing `notes` array joined by ` · `. This is a content gap; can be backfilled per-product over time.
+  - For products that don't have separate Nose/Palate/Finish (most wines in the current catalog have a single `story` field), we render a single combined "Notes" row with the existing `notes` array joined by `·`. This is a content gap; can be backfilled per-product over time.
 - Primary CTA: oak `Add to Collection` button (full-width on mobile, ~280px desktop) with a small bookmark/cart icon. Behavior: adds the product to a session-stored "Collection" (the user's reserve cart) and routes to `/reserve` step 1.
 
 ### 4.4 Reservation Flow — `/reserve`, `/reserve/pickup`, `/reserve/review`, `/reserve/confirm/[id]`
@@ -218,6 +218,7 @@ Stitch's "Secure Checkout" is the inspiration. We adapt it to a no-payment, rese
 **Reservation as a 3-step funnel:**
 
 1. **`/reserve` — Contact information**
+
    - Minimal centered header: just the `Valley Wine & Spirits` wordmark (no nav).
    - Left column: form
      - Section: `Contact Information` (`headline-sm`)
@@ -227,6 +228,7 @@ Stitch's "Secure Checkout" is the inspiration. We adapt it to a no-payment, rese
    - Footer of the form: secondary ghost "Back" + primary oak "Continue" (routes to `/reserve/pickup`).
 
 2. **`/reserve/pickup` — Pickup preferences**
+
    - Same shell. Left column: `Pickup Details`. Fields:
      - `Pickup Window` — segmented control or stylized radio: `Today evening` / `Tomorrow` / `This weekend`.
      - `Anything else?` — textarea (`Notes`, optional).
@@ -236,6 +238,7 @@ Stitch's "Secure Checkout" is the inspiration. We adapt it to a no-payment, rese
    The Stitch design's "Shipping Method" panel translates here as "Pickup Window" so the visual language carries.
 
 3. **`/reserve/review` — Review & submit**
+
    - Read-only summary of all entered info (Contact, Pickup, Order). Each section has a small "Edit" link that routes back to the appropriate step preserving form state (server-stored OR client-stored in `sessionStorage`).
    - Disclaimer: "By submitting, you confirm you're 21+ and that payment happens at the register on pickup."
    - Footer: "Back" + "Confirm reservation" (primary oak). Submits to `POST /api/reservations` with the existing Phase B payload shape — the API is reused unchanged.
@@ -303,7 +306,7 @@ model Product {
 }
 ```
 
-The 30 existing products keep their `notes` array. When `tastingNose` etc. are populated, the product detail page renders the structured profile; otherwise it falls back to `notes` joined by ` · `. No data migration breakage — the new columns are nullable.
+The 30 existing products keep their `notes` array. When `tastingNose` etc. are populated, the product detail page renders the structured profile; otherwise it falls back to `notes` joined by `·`. No data migration breakage — the new columns are nullable.
 
 ---
 
@@ -315,7 +318,9 @@ The 30 existing products keep their `notes` array. When `tastingNose` etc. are p
 4. Form state for each step persists in `sessionStorage` under `vws.reserve.draft` so refreshing/back-button is non-destructive.
 5. On `/reserve/review`, "Confirm reservation" POSTs to `/api/reservations` with the existing payload:
    ```ts
-   { productSlug, customerName, email, phone, pickupWindow, notes }
+   {
+     productSlug, customerName, email, phone, pickupWindow, notes;
+   }
    ```
 6. API uses existing `createReservation` (idempotent 5-min dedupe on email + product).
 7. On success: 201 response with `redirectTo: /reserve/confirm/[id]`. Client clears `vws.cart` and `vws.reserve.draft`. Routes to confirmation.

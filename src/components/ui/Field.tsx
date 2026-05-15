@@ -12,7 +12,10 @@ interface Props {
 export function Field({ label, htmlFor, error, hint, required, children }: Props) {
   return (
     <div className="block">
-      <label htmlFor={htmlFor} className="mb-2 block text-label-caps uppercase text-on-surface-variant">
+      <label
+        htmlFor={htmlFor}
+        className="mb-2 block text-label-caps uppercase text-on-surface-variant"
+      >
         {label}
         {required && (
           <span aria-hidden className="ml-0.5 text-secondary">
@@ -21,7 +24,9 @@ export function Field({ label, htmlFor, error, hint, required, children }: Props
         )}
       </label>
       {children}
-      {hint && !error && <p className="mt-1 text-label-caps uppercase text-on-surface-variant/70">{hint}</p>}
+      {hint && !error && (
+        <p className="text-on-surface-variant/70 mt-1 text-label-caps uppercase">{hint}</p>
+      )}
       {error && (
         <p
           role="alert"

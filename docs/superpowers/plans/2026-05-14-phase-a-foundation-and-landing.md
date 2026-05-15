@@ -113,6 +113,7 @@ lighthouserc.json
 ## Task 1: Project scaffold (Next.js + TS + Tailwind + tooling)
 
 **Files:**
+
 - Create: `package.json`
 - Create: `tsconfig.json`
 - Create: `next.config.mjs`
@@ -290,11 +291,13 @@ export default {
 - [ ] **Step 5: Create `postcss.config.mjs`, `.eslintrc.json`, `.prettierrc`**
 
 `postcss.config.mjs`:
+
 ```js
 export default { plugins: { tailwindcss: {}, autoprefixer: {} } };
 ```
 
 `.eslintrc.json`:
+
 ```json
 {
   "extends": ["next/core-web-vitals", "next/typescript"],
@@ -306,6 +309,7 @@ export default { plugins: { tailwindcss: {}, autoprefixer: {} } };
 ```
 
 `.prettierrc`:
+
 ```json
 {
   "semi": true,
@@ -335,11 +339,19 @@ export default { plugins: { tailwindcss: {}, autoprefixer: {} } };
   --smoke: #8a7a6a;
 }
 
-html, body { background: var(--parchment); color: var(--ink); }
-html { scroll-behavior: auto; }                /* Lenis takes over */
+html,
+body {
+  background: var(--parchment);
+  color: var(--ink);
+}
+html {
+  scroll-behavior: auto;
+} /* Lenis takes over */
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -377,6 +389,7 @@ git commit -m "chore: scaffold Next.js 15 + Tailwind + TypeScript foundation"
 ## Task 2: Brand foundation (fonts + grain overlay + root layout)
 
 **Files:**
+
 - Create: `app/layout.tsx`
 - Create: `src/components/ui/GrainOverlay.tsx`
 - Create: `src/lib/seo/metadata.ts`
@@ -506,9 +519,9 @@ export default function NotFound() {
   return (
     <main className="grid min-h-screen place-items-center p-12 text-center">
       <div>
-        <p className="font-script text-2xl text-burgundy">— page not found —</p>
+        <p className="font-script text-burgundy text-2xl">— page not found —</p>
         <h1 className="mt-2 font-display text-5xl">Took a wrong turn.</h1>
-        <Link href="/" className="mt-6 inline-block text-candle underline">
+        <Link href="/" className="text-candle mt-6 inline-block underline">
           Back to the cellar
         </Link>
       </div>
@@ -536,6 +549,7 @@ git commit -m "feat: brand foundation (fonts, grain overlay, root layout, metada
 ## Task 3: Typed env + Prisma schema + DB client
 
 **Files:**
+
 - Create: `src/lib/env.ts`
 - Create: `.env.example`
 - Create: `.env.local` (gitignored)
@@ -698,6 +712,7 @@ git commit -m "feat: Prisma schema, DB client, typed env loader"
 ## Task 4: Content fixtures + seed
 
 **Files:**
+
 - Create: `src/content/products.json`
 - Create: `src/content/story-beats.json`
 - Create: `src/content/store.json`
@@ -719,7 +734,7 @@ git commit -m "feat: Prisma schema, DB client, typed env loader"
   "hours": [
     { "days": "Mon – Tue", "open": "8:00 AM", "close": "9:00 PM" },
     { "days": "Wed – Sat", "open": "8:00 AM", "close": "10:00 PM" },
-    { "days": "Sunday",    "open": "10:00 AM", "close": "6:00 PM" }
+    { "days": "Sunday", "open": "10:00 AM", "close": "6:00 PM" }
   ],
   "mapEmbedUrl": "https://www.google.com/maps?q=380+N+Main+St,+Naugatuck,+CT+06770&output=embed",
   "social": {
@@ -860,6 +875,7 @@ git commit -m "feat: Prisma schema, DB client, typed env loader"
 For each of the five slugs, drop a 600×900 px WebP placeholder into `public/products/`. For development, generate solid-color rectangles with the bottle name overlaid; real photography swaps in pre-launch.
 
 Run:
+
 ```bash
 mkdir -p public/products
 # If ImageMagick is installed:
@@ -927,6 +943,7 @@ git commit -m "feat: content fixtures (5 featured products, store info, beat cop
 ## Task 5: Data access layer + unit tests
 
 **Files:**
+
 - Create: `src/lib/db/products.ts`
 - Create: `src/lib/db/__tests__/products.test.ts`
 - Create: `vitest.config.ts`
@@ -1126,6 +1143,7 @@ git commit -m "feat: data access layer for products + unit test"
 ## Task 6: Age gate (cookie helpers + modal + e2e)
 
 **Files:**
+
 - Create: `src/lib/legal/age-gate.ts`
 - Create: `src/components/ui/AgeGate.tsx`
 - Create: `src/components/ui/AgeGateClient.tsx`
@@ -1179,31 +1197,31 @@ export function AgeGateClient() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="age-gate-title"
-      className="fixed inset-0 z-[10000] grid place-items-center bg-ink/95 p-6 text-parchment"
+      className="bg-ink/95 text-parchment fixed inset-0 z-[10000] grid place-items-center p-6"
     >
       <div className="max-w-md text-center">
-        <p className="font-script text-2xl text-candle">— a quick check —</p>
+        <p className="font-script text-candle text-2xl">— a quick check —</p>
         <h2 id="age-gate-title" className="mt-3 font-display text-4xl">
           Are you 21 or older?
         </h2>
-        <p className="mt-4 text-sm text-parchment-warm">
+        <p className="text-parchment-warm mt-4 text-sm">
           We sell wine, spirits, and beer. Connecticut law requires us to ask.
         </p>
         <div className="mt-8 flex justify-center gap-3">
           <button
             onClick={confirm}
-            className="rounded-sm bg-candle px-6 py-3 text-sm uppercase tracking-widest text-ink"
+            className="bg-candle text-ink rounded-sm px-6 py-3 text-sm uppercase tracking-widest"
           >
             Yes, I am
           </button>
           <a
             href="https://www.responsibility.org/"
-            className="rounded-sm border border-parchment-warm/40 px-6 py-3 text-sm uppercase tracking-widest"
+            className="border-parchment-warm/40 rounded-sm border px-6 py-3 text-sm uppercase tracking-widest"
           >
             No, take me away
           </a>
         </div>
-        <p className="mt-6 text-xs text-parchment-warm/70">
+        <p className="text-parchment-warm/70 mt-6 text-xs">
           Please drink responsibly. We do not sell to anyone under 21.
         </p>
       </div>
@@ -1234,9 +1252,25 @@ import { GrainOverlay } from "@/components/ui/GrainOverlay";
 import { AgeGate } from "@/components/ui/AgeGate";
 import { buildMetadata } from "@/lib/seo/metadata";
 
-const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["400","600"], style: ["normal","italic"], variable: "--font-display", display: "swap" });
-const body = Inter({ subsets: ["latin"], weight: ["400","500","600"], variable: "--font-body", display: "swap" });
-const script = Caveat({ subsets: ["latin"], weight: ["500"], variable: "--font-script", display: "swap" });
+const display = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+const body = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
+  display: "swap",
+});
+const script = Caveat({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-script",
+  display: "swap",
+});
 
 export const metadata = buildMetadata({});
 
@@ -1324,6 +1358,7 @@ git commit -m "feat: 21+ age-gate modal with cookie persistence + e2e"
 ## Task 7: Shared UI primitives (Button, Header, Footer, StoreCard, Map)
 
 **Files:**
+
 - Create: `src/components/ui/Button.tsx`
 - Create: `src/components/ui/Header.tsx`
 - Create: `src/components/ui/Footer.tsx`
@@ -1356,7 +1391,11 @@ export function Button(props: ButtonProps | LinkProps) {
   const { variant = "primary", className, children } = props;
   const classes = cn(base, variants[variant], className);
   if ("href" in props && props.href) {
-    return <Link href={props.href} className={classes}>{children}</Link>;
+    return (
+      <Link href={props.href} className={classes}>
+        {children}
+      </Link>
+    );
   }
   return (
     <button type={props.type ?? "button"} onClick={props.onClick} className={classes}>
@@ -1374,7 +1413,9 @@ import Link from "next/link";
 export function Header({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const text = tone === "dark" ? "text-parchment" : "text-ink";
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 py-5 ${text}`}>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 py-5 ${text}`}
+    >
       <Link href="/" className="font-display text-lg tracking-wide">
         Valley Wine &amp; Spirits
       </Link>
@@ -1396,19 +1437,23 @@ import store from "@/content/store.json";
 
 export function Footer() {
   return (
-    <footer className="bg-ink px-6 py-16 text-parchment">
+    <footer className="bg-ink text-parchment px-6 py-16">
       <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-3">
         <div>
           <h3 className="font-display text-2xl">Valley Wine &amp; Spirits</h3>
-          <p className="mt-3 text-sm text-parchment-warm/80">
-            {store.addressLine1}<br />
-            {store.city}, {store.state} {store.zip}<br />
-            <a href={`tel:${store.phoneTel}`} className="hover:text-candle">{store.phone}</a>
+          <p className="text-parchment-warm/80 mt-3 text-sm">
+            {store.addressLine1}
+            <br />
+            {store.city}, {store.state} {store.zip}
+            <br />
+            <a href={`tel:${store.phoneTel}`} className="hover:text-candle">
+              {store.phone}
+            </a>
           </p>
         </div>
         <div>
-          <h4 className="text-xs uppercase tracking-[0.18em] text-candle">Hours</h4>
-          <ul className="mt-3 space-y-1 text-sm text-parchment-warm/80">
+          <h4 className="text-candle text-xs uppercase tracking-[0.18em]">Hours</h4>
+          <ul className="text-parchment-warm/80 mt-3 space-y-1 text-sm">
             {store.hours.map((h) => (
               <li key={h.days}>
                 <span className="text-parchment">{h.days}</span> · {h.open}–{h.close}
@@ -1417,16 +1462,32 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h4 className="text-xs uppercase tracking-[0.18em] text-candle">Visit</h4>
-          <ul className="mt-3 space-y-2 text-sm text-parchment-warm/80">
-            <li><Link href="/collection" className="hover:text-candle">Collection</Link></li>
-            <li><Link href="/about" className="hover:text-candle">About us</Link></li>
-            <li><Link href="/privacy" className="hover:text-candle">Privacy</Link></li>
-            <li><Link href="/terms" className="hover:text-candle">Terms</Link></li>
+          <h4 className="text-candle text-xs uppercase tracking-[0.18em]">Visit</h4>
+          <ul className="text-parchment-warm/80 mt-3 space-y-2 text-sm">
+            <li>
+              <Link href="/collection" className="hover:text-candle">
+                Collection
+              </Link>
+            </li>
+            <li>
+              <Link href="/about" className="hover:text-candle">
+                About us
+              </Link>
+            </li>
+            <li>
+              <Link href="/privacy" className="hover:text-candle">
+                Privacy
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms" className="hover:text-candle">
+                Terms
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
-      <p className="mx-auto mt-12 max-w-5xl text-xs text-parchment-warm/60">
+      <p className="text-parchment-warm/60 mx-auto mt-12 max-w-5xl text-xs">
         Please drink responsibly. We do not sell to anyone under 21.
       </p>
     </footer>
@@ -1441,7 +1502,7 @@ import store from "@/content/store.json";
 
 export function Map() {
   return (
-    <div className="aspect-[4/3] w-full overflow-hidden rounded-md border border-bark-soft">
+    <div className="border-bark-soft aspect-[4/3] w-full overflow-hidden rounded-md border">
       <iframe
         title={`Map to ${store.name}`}
         src={store.mapEmbedUrl}
@@ -1461,19 +1522,25 @@ import store from "@/content/store.json";
 
 export function StoreCard() {
   return (
-    <div className="rounded-md bg-parchment-warm p-8 text-ink">
-      <p className="font-script text-2xl text-burgundy">— come say hello —</p>
+    <div className="bg-parchment-warm text-ink rounded-md p-8">
+      <p className="font-script text-burgundy text-2xl">— come say hello —</p>
       <h3 className="mt-1 font-display text-3xl">{store.name}</h3>
-      <p className="mt-3 text-sm text-smoke">
-        {store.addressLine1}<br />
-        {store.city}, {store.state} {store.zip}<br />
-        <a href={`tel:${store.phoneTel}`} className="text-burgundy hover:underline">{store.phone}</a>
+      <p className="text-smoke mt-3 text-sm">
+        {store.addressLine1}
+        <br />
+        {store.city}, {store.state} {store.zip}
+        <br />
+        <a href={`tel:${store.phoneTel}`} className="text-burgundy hover:underline">
+          {store.phone}
+        </a>
       </p>
       <dl className="mt-6 grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
         {store.hours.map((h) => (
           <div key={h.days} className="contents">
             <dt className="font-medium">{h.days}</dt>
-            <dd className="text-smoke">{h.open} – {h.close}</dd>
+            <dd className="text-smoke">
+              {h.open} – {h.close}
+            </dd>
           </div>
         ))}
       </dl>
@@ -1499,6 +1566,7 @@ git commit -m "feat: shared UI primitives (Button, Header, Footer, StoreCard, Ma
 ## Task 8: Static content routes (/visit, /about, /privacy, /terms)
 
 **Files:**
+
 - Create: `app/visit/page.tsx`
 - Create: `app/about/page.tsx`
 - Create: `app/privacy/page.tsx`
@@ -1527,11 +1595,11 @@ export default function VisitPage() {
   return (
     <>
       <Header tone="light" />
-      <main className="bg-parchment px-6 pb-24 pt-32 text-ink">
+      <main className="bg-parchment text-ink px-6 pb-24 pt-32">
         <section className="mx-auto max-w-5xl">
-          <p className="font-script text-2xl text-burgundy">— stop by —</p>
+          <p className="font-script text-burgundy text-2xl">— stop by —</p>
           <h1 className="mt-2 font-display text-5xl md:text-6xl">Find us in Naugatuck.</h1>
-          <p className="mt-4 max-w-prose text-smoke">
+          <p className="text-smoke mt-4 max-w-prose">
             Walk in, talk to us. We'll point you toward something you'll remember.
           </p>
           <div className="mt-12 grid gap-12 md:grid-cols-2">
@@ -1563,11 +1631,11 @@ export default function AboutPage() {
   return (
     <>
       <Header tone="light" />
-      <main className="bg-parchment px-6 pb-24 pt-32 text-ink">
+      <main className="bg-parchment text-ink px-6 pb-24 pt-32">
         <article className="mx-auto max-w-prose">
-          <p className="font-script text-2xl text-burgundy">— our story —</p>
+          <p className="font-script text-burgundy text-2xl">— our story —</p>
           <h1 className="mt-2 font-display text-5xl">A small cellar in Naugatuck.</h1>
-          <div className="mt-8 space-y-6 text-lg leading-relaxed text-smoke">
+          <div className="text-smoke mt-8 space-y-6 text-lg leading-relaxed">
             <p>
               We don't carry everything. We carry what we like. About thirty bottles at a time —
               wine, spirits, a little beer — chosen the way you'd choose dinner for a friend.
@@ -1601,28 +1669,26 @@ export default function PrivacyPage() {
   return (
     <>
       <Header tone="light" />
-      <main className="bg-parchment px-6 pb-24 pt-32 text-ink">
-        <article className="mx-auto max-w-prose space-y-6 text-smoke">
-          <h1 className="font-display text-5xl text-ink">Privacy</h1>
+      <main className="bg-parchment text-ink px-6 pb-24 pt-32">
+        <article className="text-smoke mx-auto max-w-prose space-y-6">
+          <h1 className="text-ink font-display text-5xl">Privacy</h1>
           <p>
             We collect only the information you give us — your name, email, and phone when you
             reserve a bottle. We use it to confirm your reservation. We don't sell it.
           </p>
-          <h2 className="font-display text-3xl text-ink">What we keep</h2>
+          <h2 className="text-ink font-display text-3xl">What we keep</h2>
           <p>
             Reservation details are retained for ninety days after pickup or cancellation, then
             anonymized. Site analytics (page views, Web Vitals) are collected anonymously through
             Vercel.
           </p>
-          <h2 className="font-display text-3xl text-ink">Cookies</h2>
+          <h2 className="text-ink font-display text-3xl">Cookies</h2>
           <p>
             We set a single cookie when you confirm you're 21+, so we don't ask again for thirty
             days. That's it.
           </p>
-          <h2 className="font-display text-3xl text-ink">Reach us</h2>
-          <p>
-            Questions? Call the shop at (203) 729-3648 or stop in. We'd rather talk than email.
-          </p>
+          <h2 className="text-ink font-display text-3xl">Reach us</h2>
+          <p>Questions? Call the shop at (203) 729-3648 or stop in. We'd rather talk than email.</p>
         </article>
       </main>
       <Footer />
@@ -1644,9 +1710,9 @@ export default function TermsPage() {
   return (
     <>
       <Header tone="light" />
-      <main className="bg-parchment px-6 pb-24 pt-32 text-ink">
-        <article className="mx-auto max-w-prose space-y-6 text-smoke">
-          <h1 className="font-display text-5xl text-ink">Terms</h1>
+      <main className="bg-parchment text-ink px-6 pb-24 pt-32">
+        <article className="text-smoke mx-auto max-w-prose space-y-6">
+          <h1 className="text-ink font-display text-5xl">Terms</h1>
           <p>
             You must be 21 or older to use this site. Reservations are a request to hold a bottle
             for you to pick up in store. They are not a sale. Payment happens at the register, in
@@ -1671,9 +1737,7 @@ export default function TermsPage() {
 import { test, expect } from "@playwright/test";
 
 test("/visit shows store name, address, and hours", async ({ page, context }) => {
-  await context.addCookies([
-    { name: "vws_age_ok", value: "1", domain: "localhost", path: "/" },
-  ]);
+  await context.addCookies([{ name: "vws_age_ok", value: "1", domain: "localhost", path: "/" }]);
   await page.goto("/visit");
   await expect(page.getByRole("heading", { name: /find us in naugatuck/i })).toBeVisible();
   await expect(page.getByText("380 N Main St")).toBeVisible();
@@ -1702,6 +1766,7 @@ git commit -m "feat: static content routes (visit, about, privacy, terms)"
 ## Task 9: Scroll engine (Lenis + shared scroll progress hook)
 
 **Files:**
+
 - Create: `src/lib/scroll/lenis.ts`
 - Create: `src/lib/scroll/useScrollProgress.ts`
 
@@ -1784,6 +1849,7 @@ git commit -m "feat: Lenis singleton + shared scroll progress hook"
 ## Task 10: Capability detection + static fallback
 
 **Files:**
+
 - Create: `src/lib/capability/reduced-motion.ts`
 - Create: `src/lib/capability/useCapability.ts`
 - Create: `src/three/fallback/StaticLanding.tsx`
@@ -1860,9 +1926,9 @@ export function StaticLanding({ featured }: { featured: ProductView[] }) {
       <main className="bg-ink text-parchment">
         <section className="grid min-h-screen place-items-center px-6 py-32 text-center">
           <div>
-            <p className="font-script text-2xl text-candle">{beats.beat1.kicker}</p>
+            <p className="font-script text-candle text-2xl">{beats.beat1.kicker}</p>
             <h1 className="mt-3 font-display text-6xl md:text-8xl">{beats.beat1.title}</h1>
-            <p className="mt-4 text-parchment-warm">{beats.beat1.subtitle}</p>
+            <p className="text-parchment-warm mt-4">{beats.beat1.subtitle}</p>
           </div>
         </section>
 
@@ -1878,22 +1944,22 @@ export function StaticLanding({ featured }: { featured: ProductView[] }) {
                 priority
               />
               <div>
-                <p className="font-script text-2xl text-candle">{beats.beat2.kicker}</p>
+                <p className="font-script text-candle text-2xl">{beats.beat2.kicker}</p>
                 <h2 className="mt-2 font-display text-5xl">{hero.name}</h2>
-                <p className="mt-2 text-sm uppercase tracking-widest text-parchment-warm/70">
+                <p className="text-parchment-warm/70 mt-2 text-sm uppercase tracking-widest">
                   {hero.region}
                   {hero.vintage ? ` · ${hero.vintage}` : ""}
                 </p>
-                <p className="mt-6 max-w-prose leading-relaxed text-parchment-warm">{hero.story}</p>
+                <p className="text-parchment-warm mt-6 max-w-prose leading-relaxed">{hero.story}</p>
               </div>
             </div>
           </section>
         )}
 
-        <section className="bg-parchment px-6 py-32 text-ink">
+        <section className="bg-parchment text-ink px-6 py-32">
           <div className="mx-auto max-w-5xl">
             <h2 className="font-display text-5xl">{beats.beat3.title}</h2>
-            <p className="mt-2 text-smoke">{beats.beat3.subtitle}</p>
+            <p className="text-smoke mt-2">{beats.beat3.subtitle}</p>
             <div className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-5">
               {featured.map((p) => (
                 <Link key={p.slug} href={`/c/${p.slug}`} className="group">
@@ -1905,17 +1971,17 @@ export function StaticLanding({ featured }: { featured: ProductView[] }) {
                     className="h-auto w-full rounded-md transition-transform group-hover:-translate-y-1"
                   />
                   <p className="mt-2 font-display text-lg">{p.name}</p>
-                  <p className="text-xs uppercase tracking-widest text-smoke">{p.region}</p>
+                  <p className="text-smoke text-xs uppercase tracking-widest">{p.region}</p>
                 </Link>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="bg-parchment-warm px-6 py-32 text-ink">
+        <section className="bg-parchment-warm text-ink px-6 py-32">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="font-display text-5xl">{beats.beat5.title}</h2>
-            <p className="mt-2 text-smoke">{beats.beat5.subtitle}</p>
+            <p className="text-smoke mt-2">{beats.beat5.subtitle}</p>
             <p className="mt-8 text-sm uppercase tracking-widest">
               {store.addressLine1} · {store.city}, {store.state}
             </p>
@@ -1940,6 +2006,7 @@ git commit -m "feat: WebGL + reduced-motion detection and static landing fallbac
 ## Task 11: R3F shell (LandingExperience + Scene + CameraController + Lighting + Environment)
 
 **Files:**
+
 - Create: `src/three/Scene.tsx`
 - Create: `src/three/CameraController.tsx`
 - Create: `src/three/Lighting.tsx`
@@ -2107,10 +2174,10 @@ export function LandingExperience({ featured }: { featured: ProductView[] }) {
 
   if (!cap.ready) {
     return (
-      <main className="grid min-h-screen place-items-center bg-ink text-parchment">
+      <main className="bg-ink text-parchment grid min-h-screen place-items-center">
         <div className="text-center">
           <h1 className="font-display text-6xl">{beats.beat1.title}</h1>
-          <p className="mt-3 text-parchment-warm">{beats.beat1.subtitle}</p>
+          <p className="text-parchment-warm mt-3">{beats.beat1.subtitle}</p>
         </div>
       </main>
     );
@@ -2126,40 +2193,48 @@ export function LandingExperience({ featured }: { featured: ProductView[] }) {
       <Scene featured={featured} />
 
       <div className="relative z-10">
-        <section className="h-[100vh] flex items-end justify-center pb-24 text-center text-parchment">
+        <section className="text-parchment flex h-[100vh] items-end justify-center pb-24 text-center">
           <div>
-            <p className="font-script text-2xl text-candle">{beats.beat1.kicker}</p>
+            <p className="font-script text-candle text-2xl">{beats.beat1.kicker}</p>
             <h1 className="mt-3 font-display text-6xl md:text-8xl">{beats.beat1.title}</h1>
-            <p className="mt-4 text-parchment-warm">{beats.beat1.subtitle}</p>
-            <div className="mt-12"><ScrollHint /></div>
+            <p className="text-parchment-warm mt-4">{beats.beat1.subtitle}</p>
+            <div className="mt-12">
+              <ScrollHint />
+            </div>
           </div>
         </section>
 
-        <section className="h-[140vh] flex items-center px-6 text-parchment">
-          <BeatTitle kicker={beats.beat2.kicker} title={beats.beat2.title} body={beats.beat2.body} />
+        <section className="text-parchment flex h-[140vh] items-center px-6">
+          <BeatTitle
+            kicker={beats.beat2.kicker}
+            title={beats.beat2.title}
+            body={beats.beat2.body}
+          />
         </section>
 
-        <section className="h-[120vh] flex items-center justify-center text-parchment">
+        <section className="text-parchment flex h-[120vh] items-center justify-center">
           <div className="text-center">
             <h2 className="font-display text-5xl md:text-7xl">{beats.beat3.title}</h2>
-            <p className="mt-3 text-parchment-warm">{beats.beat3.subtitle}</p>
+            <p className="text-parchment-warm mt-3">{beats.beat3.subtitle}</p>
           </div>
         </section>
 
-        <section className="h-[180vh]"><span className="sr-only">grid of bottles</span></section>
+        <section className="h-[180vh]">
+          <span className="sr-only">grid of bottles</span>
+        </section>
 
-        <section className="h-[140vh] flex items-center justify-center text-parchment">
+        <section className="text-parchment flex h-[140vh] items-center justify-center">
           <div className="text-center">
-            <p className="font-script text-2xl text-candle">{beats.beat5.title}</p>
-            <p className="mt-3 max-w-prose text-parchment-warm">{beats.beat5.subtitle}</p>
+            <p className="font-script text-candle text-2xl">{beats.beat5.title}</p>
+            <p className="text-parchment-warm mt-3 max-w-prose">{beats.beat5.subtitle}</p>
             <p className="mt-8 text-sm uppercase tracking-widest">
               {store.addressLine1} · {store.city}, {store.state}
             </p>
           </div>
         </section>
 
-        <section className="h-[100vh] flex items-center justify-center text-parchment">
-          <h2 className="font-display text-4xl md:text-6xl text-center">{beats.beat6.title}</h2>
+        <section className="text-parchment flex h-[100vh] items-center justify-center">
+          <h2 className="text-center font-display text-4xl md:text-6xl">{beats.beat6.title}</h2>
         </section>
       </div>
 
@@ -2181,6 +2256,7 @@ git commit -m "feat: R3F shell — Scene, Lighting, Environment, CameraControlle
 ## Task 12: BottlePlane, DustMotes, ScrollHint, BeatTitle
 
 **Files:**
+
 - Create: `src/three/components/BottlePlane.tsx`
 - Create: `src/three/components/DustMotes.tsx`
 - Create: `src/components/ui/ScrollHint.tsx`
@@ -2272,7 +2348,12 @@ export function DustMotes({ count = 120 }: { count?: number }) {
   return (
     <points ref={ref}>
       <bufferGeometry>
-        <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
+        <bufferAttribute
+          attach="attributes-position"
+          count={count}
+          array={positions}
+          itemSize={3}
+        />
       </bufferGeometry>
       <pointsMaterial size={0.02} color="#d9a14b" transparent opacity={0.6} depthWrite={false} />
     </points>
@@ -2285,9 +2366,9 @@ export function DustMotes({ count = 120 }: { count?: number }) {
 ```tsx
 export function ScrollHint() {
   return (
-    <div className="flex flex-col items-center gap-2 text-xs uppercase tracking-[0.3em] text-parchment-warm">
+    <div className="text-parchment-warm flex flex-col items-center gap-2 text-xs uppercase tracking-[0.3em]">
       <span>Scroll inside</span>
-      <span aria-hidden className="block h-12 w-px animate-pulse bg-candle" />
+      <span aria-hidden className="bg-candle block h-12 w-px animate-pulse" />
     </div>
   );
 }
@@ -2296,13 +2377,17 @@ export function ScrollHint() {
 - [ ] **Step 4: Create `src/components/ui/BeatTitle.tsx`**
 
 ```tsx
-interface Props { kicker?: string; title: string; body?: string }
+interface Props {
+  kicker?: string;
+  title: string;
+  body?: string;
+}
 export function BeatTitle({ kicker, title, body }: Props) {
   return (
     <div className="max-w-prose">
-      {kicker && <p className="font-script text-2xl text-candle">{kicker}</p>}
+      {kicker && <p className="font-script text-candle text-2xl">{kicker}</p>}
       <h2 className="mt-3 font-display text-5xl md:text-7xl">{title}</h2>
-      {body && <p className="mt-6 text-lg leading-relaxed text-parchment-warm">{body}</p>}
+      {body && <p className="text-parchment-warm mt-6 text-lg leading-relaxed">{body}</p>}
     </div>
   );
 }
@@ -2320,6 +2405,7 @@ git commit -m "feat: BottlePlane, DustMotes particle system, ScrollHint, BeatTit
 ## Task 13: Beat 2 — single rotating bottle on plinth
 
 **Files:**
+
 - Create: `src/three/beats/Beat2Bottle.tsx`
 
 - [ ] **Step 1: Create `src/three/beats/Beat2Bottle.tsx`**
@@ -2358,6 +2444,7 @@ git commit -m "feat: Beat 2 — hero bottle rotates with scroll"
 ## Task 14: Beat 4 — the floating grid of bottles
 
 **Files:**
+
 - Create: `src/three/beats/Beat4Grid.tsx`
 
 We feature 5 products in Phase A but place them in a 5×6 layout so the visual density of the spec's "thirty bottles" reads correctly even before the catalog ships. Phase B replaces the wrap-around with 30 unique entries.
@@ -2421,6 +2508,7 @@ git commit -m "feat: Beat 4 — 5x6 floating bottle grid eases out of depth"
 ## Task 15: Beat 5 — bottles settle onto shelf
 
 **Files:**
+
 - Create: `src/three/beats/Beat5Shelf.tsx`
 
 - [ ] **Step 1: Create `src/three/beats/Beat5Shelf.tsx`**
@@ -2480,6 +2568,7 @@ git commit -m "feat: Beat 5 — bottles settle onto oak shelving"
 ## Task 16: Texture assets (oak + stone placeholders)
 
 **Files:**
+
 - Create: `public/three/textures/oak.jpg`
 - Create: `public/three/textures/stone.jpg`
 
@@ -2488,6 +2577,7 @@ Phase A uses any clean wood/stone JPEG ≤ 200KB. Final assets swap in later.
 - [ ] **Step 1: Acquire two placeholder textures**
 
 Manual: from https://polyhaven.com download:
+
 - "Plank Wood 1K" → save 1K JPEG as `public/three/textures/oak.jpg`
 - "Dirt Stones 1K" → save 1K JPEG as `public/three/textures/stone.jpg`
 
@@ -2511,6 +2601,7 @@ git commit -m "chore: placeholder oak + stone textures"
 ## Task 17: Wire the landing route + RSC data fetch
 
 **Files:**
+
 - Modify: `app/page.tsx` (replace temporary stub)
 
 - [ ] **Step 1: Replace `app/page.tsx`**
@@ -2540,6 +2631,7 @@ Run: `npm run dev`
 Open: `http://localhost:3000`
 
 Expected:
+
 - Age gate appears on first visit; click "Yes, I am".
 - Dark cellar scene renders; bottle visible on plinth.
 - Scrolling smoothly transitions camera through the six beats.
@@ -2559,6 +2651,7 @@ git commit -m "feat: wire landing route — RSC fetches featured products, lazy-
 ## Task 18: Landing e2e (happy path + fallback path) + a11y
 
 **Files:**
+
 - Create: `e2e/landing.spec.ts`
 - Create: `e2e/fallback.spec.ts`
 - Create: `e2e/a11y.spec.ts`
@@ -2569,9 +2662,7 @@ git commit -m "feat: wire landing route — RSC fetches featured products, lazy-
 import { test, expect } from "@playwright/test";
 
 test.beforeEach(async ({ context }) => {
-  await context.addCookies([
-    { name: "vws_age_ok", value: "1", domain: "localhost", path: "/" },
-  ]);
+  await context.addCookies([{ name: "vws_age_ok", value: "1", domain: "localhost", path: "/" }]);
 });
 
 test("landing page renders hero title", async ({ page }) => {
@@ -2593,9 +2684,7 @@ import { test, expect } from "@playwright/test";
 
 test("fallback static landing renders when reduced-motion is preferred", async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: "reduce" });
-  await context.addCookies([
-    { name: "vws_age_ok", value: "1", domain: "localhost", path: "/" },
-  ]);
+  await context.addCookies([{ name: "vws_age_ok", value: "1", domain: "localhost", path: "/" }]);
   const page = await context.newPage();
   await page.goto("/");
   await expect(page.getByText(/this week's pour/i)).toBeVisible();
@@ -2613,9 +2702,7 @@ import { injectAxe, checkA11y } from "axe-playwright";
 const PAGES = ["/", "/visit", "/about", "/privacy", "/terms"];
 
 test.beforeEach(async ({ context }) => {
-  await context.addCookies([
-    { name: "vws_age_ok", value: "1", domain: "localhost", path: "/" },
-  ]);
+  await context.addCookies([{ name: "vws_age_ok", value: "1", domain: "localhost", path: "/" }]);
 });
 
 for (const path of PAGES) {
@@ -2650,6 +2737,7 @@ git commit -m "test: landing happy path, reduced-motion fallback, axe a11y on pu
 ## Task 19: Sentry wiring
 
 **Files:**
+
 - Create: `sentry.client.config.ts`
 - Create: `sentry.server.config.ts`
 - Create: `sentry.edge.config.ts`
@@ -2659,6 +2747,7 @@ git commit -m "test: landing happy path, reduced-motion fallback, axe a11y on pu
 - [ ] **Step 1: Create the three Sentry config files**
 
 `sentry.client.config.ts`:
+
 ```ts
 import * as Sentry from "@sentry/nextjs";
 
@@ -2672,6 +2761,7 @@ Sentry.init({
 ```
 
 `sentry.server.config.ts`:
+
 ```ts
 import * as Sentry from "@sentry/nextjs";
 
@@ -2683,6 +2773,7 @@ Sentry.init({
 ```
 
 `sentry.edge.config.ts`:
+
 ```ts
 import * as Sentry from "@sentry/nextjs";
 
@@ -2709,6 +2800,7 @@ export async function register() {
 - [ ] **Step 3: Update `next.config.mjs` to wrap with Sentry**
 
 Replace `next.config.mjs` with:
+
 ```js
 import { withSentryConfig } from "@sentry/nextjs";
 
@@ -2758,6 +2850,7 @@ git commit -m "feat: Sentry wiring (production-only, DSN-gated)"
 ## Task 20: Lighthouse CI + GitHub Actions
 
 **Files:**
+
 - Create: `lighthouserc.json`
 - Create: `.github/workflows/ci.yml`
 
@@ -2833,6 +2926,7 @@ git commit -m "ci: typecheck, lint, vitest, playwright, lhci on every push"
 ## Task 21: Health check + deploy prep
 
 **Files:**
+
 - Create: `app/api/health/route.ts`
 - Create: `vercel.json`
 
@@ -2898,6 +2992,7 @@ Expected: All green.
 - [ ] **Step 2: Visual smoke (manual)**
 
 Run: `npm run dev`. Manually verify:
+
 - First visit: age gate appears.
 - After confirm: dark cellar scene, bottle on plinth.
 - Slow scroll: camera moves smoothly through the six beats.
@@ -2912,6 +3007,7 @@ Stop dev server.
 - [ ] **Step 3: Tag / open PR**
 
 Solo flow:
+
 ```bash
 git tag -a phase-a-v0.1 -m "Phase A — foundation + cinematic landing"
 ```

@@ -18,11 +18,21 @@ export function MobileMenu({ links }: Props) {
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((v) => !v)}
       >
-        <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <svg
+          className="h-6 w-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        >
           {open ? (
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
           ) : (
-            <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"
+            />
           )}
         </svg>
       </button>
@@ -41,7 +51,7 @@ export function MobileMenu({ links }: Props) {
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="text-headline-sm font-display text-on-surface"
+              className="font-display text-headline-sm text-on-surface"
             >
               {l.label}
             </Link>
@@ -50,7 +60,11 @@ export function MobileMenu({ links }: Props) {
             <Link href="/admin" onClick={() => setOpen(false)} className="text-on-surface-variant">
               Admin sign-in
             </Link>
-            <Link href="/reserve" onClick={() => setOpen(false)} className="text-on-surface-variant">
+            <Link
+              href="/reserve"
+              onClick={() => setOpen(false)}
+              className="text-on-surface-variant"
+            >
               Your collection
             </Link>
           </div>

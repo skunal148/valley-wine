@@ -75,7 +75,7 @@ export default function ReserveStep2() {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               rows={3}
-              className="w-full resize-y appearance-none border-0 border-b border-outline-variant bg-transparent px-0 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-b-2 focus:border-secondary focus:outline-none focus:ring-0"
+              className="placeholder:text-on-surface-variant/50 w-full resize-y appearance-none border-0 border-b border-outline-variant bg-transparent px-0 py-2 text-body-md text-on-surface focus:border-b-2 focus:border-secondary focus:outline-none focus:ring-0"
             />
           </Field>
           <div className="flex items-center justify-between pt-4">

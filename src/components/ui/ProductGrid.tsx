@@ -16,9 +16,7 @@ export function ProductGrid({
     );
   }
   const colsClass =
-    columns === "three"
-      ? "md:grid-cols-3"
-      : "md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5";
+    columns === "three" ? "md:grid-cols-3" : "md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5";
   return (
     <ul className={`grid grid-cols-2 gap-gutter ${colsClass}`}>
       {products.map((p) => (

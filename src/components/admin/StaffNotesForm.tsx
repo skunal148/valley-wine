@@ -9,7 +9,7 @@ export function StaffNotesForm({ id, current }: { id: string; current: string | 
         defaultValue={current ?? ""}
         rows={4}
         placeholder="Tried calling — left a voicemail. Asked about delivery options."
-        className="w-full resize-y appearance-none rounded border border-outline-variant bg-surface-container-low px-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-secondary focus:outline-none focus:ring-0"
+        className="placeholder:text-on-surface-variant/50 w-full resize-y appearance-none rounded border border-outline-variant bg-surface-container-low px-4 py-3 text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-0"
       />
       <button
         type="submit"

@@ -102,13 +102,10 @@ export default async function CollectionsPage({
   return (
     <>
       <TopNav />
-      <main className="bg-surface text-on-surface py-section-sm md:py-section">
+      <main className="bg-surface py-section-sm text-on-surface md:py-section">
         <Container>
           <div className="grid gap-12 md:grid-cols-[260px_1fr]">
-            <FilterRail
-              categoryCounts={categoryCounts}
-              priceBucketCounts={priceBucketCounts}
-            />
+            <FilterRail categoryCounts={categoryCounts} priceBucketCounts={priceBucketCounts} />
             <div>
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
@@ -128,11 +125,7 @@ export default async function CollectionsPage({
                 <ProductGrid products={paged} columns="three" />
               </div>
               <div className="mt-12 flex justify-center">
-                <Pagination
-                  currentPage={page}
-                  totalPages={totalPages}
-                  buildHref={buildHref}
-                />
+                <Pagination currentPage={page} totalPages={totalPages} buildHref={buildHref} />
               </div>
             </div>
           </div>

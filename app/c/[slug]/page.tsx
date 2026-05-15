@@ -47,7 +47,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <TopNav />
-      <main className="bg-surface text-on-surface py-section-sm md:py-section">
+      <main className="bg-surface py-section-sm text-on-surface md:py-section">
         <Container>
           <Link
             href="/collections"
@@ -100,9 +100,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 product.notes.length > 0 && (
                   <div className="mt-10 border-t border-outline-variant pt-8">
                     <h2 className="text-label-caps uppercase text-secondary">Notes</h2>
-                    <p className="mt-2 text-body-md text-on-surface">
-                      {product.notes.join(" · ")}
-                    </p>
+                    <p className="mt-2 text-body-md text-on-surface">{product.notes.join(" · ")}</p>
                   </div>
                 )
               )}

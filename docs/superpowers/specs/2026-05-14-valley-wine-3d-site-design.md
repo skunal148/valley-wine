@@ -29,17 +29,17 @@ Out of scope for v1: online payments, real-time inventory, customer accounts, fu
 
 **Palette (CSS tokens):**
 
-| Token | Hex | Usage |
-|---|---|---|
-| `--ink` | `#1B1410` | Body text, deepest shadows |
-| `--bark` | `#2D2018` | Primary oak surface |
-| `--bark-soft` | `#4A352A` | Hover, raised oak cards |
-| `--parchment` | `#F2EAD8` | Page background (light moments) |
-| `--parchment-warm` | `#E8DAB8` | Vellum panels |
-| `--candle` | `#D9A14B` | Primary accent — amber candlelight |
-| `--vine` | `#4F5B3B` | Secondary accent |
-| `--burgundy` | `#5C1A1B` | Used sparingly for emphasis |
-| `--smoke` | `#8A7A6A` | Muted text, dividers |
+| Token              | Hex       | Usage                              |
+| ------------------ | --------- | ---------------------------------- |
+| `--ink`            | `#1B1410` | Body text, deepest shadows         |
+| `--bark`           | `#2D2018` | Primary oak surface                |
+| `--bark-soft`      | `#4A352A` | Hover, raised oak cards            |
+| `--parchment`      | `#F2EAD8` | Page background (light moments)    |
+| `--parchment-warm` | `#E8DAB8` | Vellum panels                      |
+| `--candle`         | `#D9A14B` | Primary accent — amber candlelight |
+| `--vine`           | `#4F5B3B` | Secondary accent                   |
+| `--burgundy`       | `#5C1A1B` | Used sparingly for emphasis        |
+| `--smoke`          | `#8A7A6A` | Muted text, dividers               |
 
 The page literally warms in palette as the user scrolls out of the cellar.
 
@@ -89,14 +89,14 @@ The 21+ age gate is a modal interceptor (cookie-stored, 30-day TTL), not its own
 
 Six beats over ~6–8 viewport-heights. One persistent R3F canvas, scroll position drives a single GSAP ScrollTrigger timeline, Lenis provides smooth scroll, DOM "scene" overlays carry typography.
 
-| Beat | Scroll % | Camera & World | Type / CTA |
-|---|---|---|---|
-| **1 · Threshold** | 0–12 | Dark wooden plank; barn door ajar; warm shaft of light; dust motes. | "Valley Wine & Spirits" hero (Cormorant), "A neighborhood cellar in Naugatuck." Scroll-hint chevron. |
-| **2 · The Bottle** | 12–32 | Push through door; land on a single bottle on an oak plinth. Bottle is a real photographic plane composited with procedural depth-shadow & rim light. Bottle rotates ~270° with scroll. | Editorial ~40-word story of *this week's* featured bottle fades in line-by-line. CTA: "Hold this bottle for me." |
-| **3 · Pull-back** | 32–48 | Camera dollies back and rises; single bottle becomes one of a curated grid of ~30, floating in a soft-lit cellar volume with stone arches in periphery. | "Thirty bottles, hand-picked." "Tap any to read its story." |
-| **4 · The Grid** | 48–70 | Grid resolves into 5×6 ortho-ish arrangement. Hovering a bottle: floats forward, label sharpens, name + region appear beside. Click → `/c/[slug]`. | Filter chips (Wine / Spirits / Beer / Local) dim non-matching bottles to 25% opacity. |
-| **5 · The Shelf** | 70–88 | Grid settles onto oak shelving with chalkboard price tags — the moment the experience grounds in the physical store. | "Come visit. We'll pour you a taste." Address + hours on the right in handwritten-feel type. |
-| **6 · The Door** | 88–100 | Camera looks back out through the barn door; outside is golden-hour Naugatuck. Embedded map pin marks 380 N Main St. | Footer: address · phone · hours · "Reserve a bottle" · social · legal · 21+ disclaimer. |
+| Beat               | Scroll % | Camera & World                                                                                                                                                                          | Type / CTA                                                                                                       |
+| ------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **1 · Threshold**  | 0–12     | Dark wooden plank; barn door ajar; warm shaft of light; dust motes.                                                                                                                     | "Valley Wine & Spirits" hero (Cormorant), "A neighborhood cellar in Naugatuck." Scroll-hint chevron.             |
+| **2 · The Bottle** | 12–32    | Push through door; land on a single bottle on an oak plinth. Bottle is a real photographic plane composited with procedural depth-shadow & rim light. Bottle rotates ~270° with scroll. | Editorial ~40-word story of _this week's_ featured bottle fades in line-by-line. CTA: "Hold this bottle for me." |
+| **3 · Pull-back**  | 32–48    | Camera dollies back and rises; single bottle becomes one of a curated grid of ~30, floating in a soft-lit cellar volume with stone arches in periphery.                                 | "Thirty bottles, hand-picked." "Tap any to read its story."                                                      |
+| **4 · The Grid**   | 48–70    | Grid resolves into 5×6 ortho-ish arrangement. Hovering a bottle: floats forward, label sharpens, name + region appear beside. Click → `/c/[slug]`.                                      | Filter chips (Wine / Spirits / Beer / Local) dim non-matching bottles to 25% opacity.                            |
+| **5 · The Shelf**  | 70–88    | Grid settles onto oak shelving with chalkboard price tags — the moment the experience grounds in the physical store.                                                                    | "Come visit. We'll pour you a taste." Address + hours on the right in handwritten-feel type.                     |
+| **6 · The Door**   | 88–100   | Camera looks back out through the barn door; outside is golden-hour Naugatuck. Embedded map pin marks 380 N Main St.                                                                    | Footer: address · phone · hours · "Reserve a bottle" · social · legal · 21+ disclaimer.                          |
 
 **Mobile:** Same beats. The 3D grid in Beat 4 becomes a 3×10 vertical column with tap-to-expand. Camera moves are subtler. If FPS < 60 sustained, degrade to static photographic backgrounds with parallax — same beats, no 3D.
 
@@ -123,7 +123,7 @@ Five isolated layers; each has one purpose, communicates through a defined inter
 - **Routes → 3D:** Single boundary — `<LandingExperience products={...} beats={...} />` — dynamically imported with `{ ssr: false }`.
 - **3D ↔ UI:** Both consume `useScrollProgress()` for shared truth; 3D scenes never reach into UI components.
 
-The 3D code is *only* in the bundle for the landing route; `/admin`, `/collection`, and `/c/[slug]` ship without it. Product detail page gets a small standalone 3D rotation widget (~30 KB) only after WebGL capability is confirmed.
+The 3D code is _only_ in the bundle for the landing route; `/admin`, `/collection`, and `/c/[slug]` ship without it. Product detail page gets a small standalone 3D rotation widget (~30 KB) only after WebGL capability is confirmed.
 
 ---
 

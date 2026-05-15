@@ -13,7 +13,7 @@ export default function HeritagePage() {
   return (
     <>
       <TopNav />
-      <main className="bg-surface text-on-surface py-section-sm md:py-section">
+      <main className="bg-surface py-section-sm text-on-surface md:py-section">
         <Container>
           <article className="mx-auto max-w-prose">
             <p className="text-label-caps uppercase text-secondary">OUR STORY</p>
@@ -23,8 +23,8 @@ export default function HeritagePage() {
             <div className="mt-10 space-y-6 text-body-lg text-on-surface-variant">
               <p>
                 We don&rsquo;t carry everything. We carry what we like. About thirty bottles at a
-                time &mdash; wine, spirits, a little beer &mdash; chosen the way you&rsquo;d
-                choose dinner for a friend.
+                time &mdash; wine, spirits, a little beer &mdash; chosen the way you&rsquo;d choose
+                dinner for a friend.
               </p>
               <p>
                 Come in and we&rsquo;ll talk. Tell us what you&rsquo;re cooking, where you&rsquo;re

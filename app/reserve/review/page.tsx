@@ -36,9 +36,7 @@ export default function ReserveStep3() {
       return;
     }
     if (!d.email || !d.customerName || !d.phone || !d.pickupWindow) {
-      router.replace(
-        d.email && d.customerName && d.phone ? "/reserve/pickup" : "/reserve",
-      );
+      router.replace(d.email && d.customerName && d.phone ? "/reserve/pickup" : "/reserve");
       return;
     }
     setCart(c);
@@ -132,7 +130,7 @@ export default function ReserveStep3() {
             </dl>
           </section>
 
-          <p className="text-label-caps uppercase text-on-surface-variant/80">
+          <p className="text-on-surface-variant/80 text-label-caps uppercase">
             By submitting, you confirm you&rsquo;re 21+ and that payment happens at the register on
             pickup.
           </p>

@@ -21,7 +21,7 @@ export function Chip({
   return (
     <span
       className={cn(
-        "inline-flex items-center px-3 py-1 rounded-sm text-label-caps uppercase",
+        "inline-flex items-center rounded-sm px-3 py-1 text-label-caps uppercase",
         variants[variant],
         className,
       )}

@@ -11,7 +11,10 @@ interface Props {
 
 export function FilterCheckbox({ id, label, count, checked, onChange, className }: Props) {
   return (
-    <label htmlFor={id} className={cn("flex cursor-pointer items-center justify-between py-1.5", className)}>
+    <label
+      htmlFor={id}
+      className={cn("flex cursor-pointer items-center justify-between py-1.5", className)}
+    >
       <span className="flex items-center gap-3">
         <span className="relative inline-flex h-4 w-4 items-center justify-center">
           <input

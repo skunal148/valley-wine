@@ -28,7 +28,7 @@ export function SegmentedControl({ options, value, onChange, ariaLabel, classNam
             aria-checked={selected}
             onClick={() => onChange(o.value)}
             className={cn(
-              "flex-1 px-4 py-3 rounded text-button-text uppercase border transition-colors duration-300",
+              "flex-1 rounded border px-4 py-3 text-button-text uppercase transition-colors duration-300",
               selected
                 ? "border-secondary bg-surface-container-high text-on-surface"
                 : "border-outline-variant text-on-surface-variant hover:border-outline hover:text-on-surface",

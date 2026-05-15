@@ -11,7 +11,9 @@ export function PriceTag({ priceDollars, volumeMl, className }: Props) {
     <p className={cn("font-display text-headline-md text-secondary", className)}>
       {priceDollars}
       {volumeMl && (
-        <span className="ml-2 align-middle text-body-md text-on-surface-variant">/ {volumeMl}ml</span>
+        <span className="ml-2 align-middle text-body-md text-on-surface-variant">
+          / {volumeMl}ml
+        </span>
       )}
     </p>
   );

@@ -164,6 +164,7 @@ Same shape as Phase A Task 1, with two changes: (1) **drop** the 3D packages (`@
 **Files:** `package.json`, `tsconfig.json`, `next.config.mjs`, `tailwind.config.ts`, `postcss.config.mjs`, `.eslintrc.json`, `.prettierrc`, `src/lib/cn.ts`, `.gitignore` (extend), `app/global.css`.
 
 - [ ] **Step 1:** Create `package.json` with the dependency set from "Tech Stack" above. Specifically:
+
   - Runtime: `next@^15.5.18`, `react@19.0.0`, `react-dom@19.0.0`, `@prisma/client@^5.22`, `zod`, `clsx`, `tailwind-merge`, `js-cookie`, `react-hook-form`, `@hookform/resolvers`, `next-auth@5.0.0-beta.25`, `nodemailer@^6.10`, `resend@^4`, `@sentry/nextjs@^8`, `@vercel/analytics@^1.4`, `server-only`.
   - Dev: `typescript`, `@types/node`, `@types/react`, `@types/react-dom`, `@types/js-cookie`, `@types/nodemailer`, `tailwindcss@^3.4`, `postcss`, `autoprefixer`, `eslint@^9`, `eslint-config-next@^15.5.18`, `prettier@^3.3`, `prettier-plugin-tailwindcss`, `prisma@^5.22`, `tsx`, `vitest@^2.1`, `@vitejs/plugin-react`, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`, `jsdom`, `@playwright/test`, `axe-playwright`, `@lhci/cli`, `sharp`.
   - Scripts: `dev`, `build`, `start`, `lint` (`next lint && prettier --check .`), `format`, `typecheck`, `test`, `test:watch`, `e2e`, `db:generate`, `db:migrate`, `db:seed`, `db:seed:local` (uses `--env-file=.env.local`), `db:studio`, `lhci`.
@@ -257,8 +258,20 @@ Same shape as Phase A Task 1, with two changes: (1) **drop** the 3D packages (`@
           "button-text": ["14px", { lineHeight: "1", letterSpacing: "0.05em" }],
         },
         maxWidth: { container: "1440px", prose: "65ch" },
-        spacing: { gutter: "24px", "margin-mobile": "20px", "margin-desktop": "64px", section: "120px", "section-sm": "80px" },
-        borderRadius: { sm: "0.125rem", DEFAULT: "0.25rem", md: "0.375rem", lg: "0.5rem", xl: "0.75rem" },
+        spacing: {
+          gutter: "24px",
+          "margin-mobile": "20px",
+          "margin-desktop": "64px",
+          section: "120px",
+          "section-sm": "80px",
+        },
+        borderRadius: {
+          sm: "0.125rem",
+          DEFAULT: "0.25rem",
+          md: "0.375rem",
+          lg: "0.5rem",
+          xl: "0.75rem",
+        },
       },
     },
     plugins: [require("@tailwindcss/forms")],
@@ -312,11 +325,19 @@ Same shape as Phase A Task 1, with two changes: (1) **drop** the 3D packages (`@
     --inverse-primary: #5f5e5e;
   }
 
-  html, body { background: var(--surface); color: var(--on-surface); }
-  html { scroll-behavior: auto; }
+  html,
+  body {
+    background: var(--surface);
+    color: var(--on-surface);
+  }
+  html {
+    scroll-behavior: auto;
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
@@ -330,6 +351,7 @@ Same shape as Phase A Task 1, with two changes: (1) **drop** the 3D packages (`@
 - [ ] **Step 8:** Extend `.gitignore` if needed (the existing one from main covers `node_modules/`, `.next/`, `.env.local`, `prisma/*.db`, `*.tsbuildinfo`, `test-results/`, `playwright-report/` — but the redesign branch was cut from main, so re-check; add anything missing).
 
 - [ ] **Step 9:** Install + verify:
+
   ```bash
   npm install
   npm run typecheck   # exit 0
@@ -378,7 +400,7 @@ Same shape as Phase A Task 1, with two changes: (1) **drop** the 3D packages (`@
   export default function RootLayout({ children }: { children: ReactNode }) {
     return (
       <html lang="en" className={`dark ${display.variable} ${body.variable}`}>
-        <body className="bg-surface text-on-surface font-sans antialiased">
+        <body className="bg-surface font-sans text-on-surface antialiased">
           {children}
           <AgeGate />
           <Analytics />
@@ -449,6 +471,7 @@ Carry over verbatim from Phase A Task 3. The schema gains the three optional tas
 - [ ] **Step 5:** Create `src/lib/db/client.ts` (Prisma singleton, identical to Phase A).
 
 - [ ] **Step 6:** Generate client + migrate:
+
   ```bash
   npx prisma generate
   npx prisma migrate dev --name init
@@ -476,6 +499,7 @@ Carry over verbatim from Phase A Task 3. The schema gains the three optional tas
   ```
 
   After the copy, OPTIONALLY enrich the 5 featured products with structured tasting fields. Hand-write Nose / Palate / Finish for each of:
+
   - `castelletto-sangiovese-2019`
   - `oak-ridge-bourbon`
   - `valley-pinot-noir-2021`
@@ -483,6 +507,7 @@ Carry over verbatim from Phase A Task 3. The schema gains the three optional tas
   - `alpine-rose-2023`
 
   Use editorial 1-line entries per axis. Example for Oak Ridge Bourbon:
+
   ```json
     "tastingNose": "Vanilla, caramel, toasted oak.",
     "tastingPalate": "Brown sugar, baking spice, a whisper of cherry.",
@@ -538,6 +563,7 @@ Carry over verbatim from Phase A Task 3. The schema gains the three optional tas
 - [ ] **Step 5:** Generate placeholder bottle photos via `sharp`. Use the same script Phase B Task 1 / B-1 follow-up used (deterministic palette per category, skip files that already exist).
 
 - [ ] **Step 6:** Run the seed:
+
   ```bash
   npm run db:seed:local
   sqlite3 prisma/dev.db "SELECT category, COUNT(*) FROM Product GROUP BY category"
@@ -574,6 +600,7 @@ Copy the patterns from Phase C's `src/lib/db/products.ts`, `reservations.ts`, `a
   ```
 
   Map them in `toView`:
+
   ```ts
     tastingNose: row.tastingNose,
     tastingPalate: row.tastingPalate,
@@ -587,6 +614,7 @@ Copy the patterns from Phase C's `src/lib/db/products.ts`, `reservations.ts`, `a
 - [ ] **Step 5:** Create `src/lib/db/admin-users.ts` — verbatim from Phase C Task 2 Step 1.
 
 - [ ] **Step 6:** Create the three test files (mirroring Phase A Task 5 + Phase B Task 2 + Phase C Task 5):
+
   - `src/lib/db/__tests__/products.test.ts` — covers `getFeaturedProducts`, `getProductBySlug`, `getAllAvailableProducts`. Include one test that verifies tasting fields are passed through in the view shape.
   - `src/lib/db/__tests__/reservations.test.ts` — covers `createReservation` happy / dedupe / unavailable, `getReservationById` happy / null.
   - `src/lib/db/__tests__/admin-reservations.test.ts` — covers `listReservations`, `updateReservationStatus`, `setStaffNote`.
@@ -594,6 +622,7 @@ Copy the patterns from Phase C's `src/lib/db/products.ts`, `reservations.ts`, `a
   Use the `vi.hoisted` pattern from Phase A.
 
 - [ ] **Step 7:** Verify:
+
   ```bash
   npm run typecheck
   npx vitest run    # expect ~10-12 tests passing
@@ -614,6 +643,7 @@ Carry over verbatim from Phase B Task 3 + Phase C Task 8 (the confirmation email
 **Files:** `src/lib/email/client.ts`, `src/lib/email/send-reservation-emails.ts`, `src/lib/email/templates/reservation-customer.ts`, `src/lib/email/templates/reservation-store.ts`, `src/lib/email/templates/reservation-confirmed.ts`, `src/lib/email/__tests__/send-reservation-emails.test.ts`.
 
 - [ ] **Step 1:** Reuse the entire email module from `phase-c/admin-dashboard`. Use `git show phase-c/admin-dashboard:src/lib/email/...` to extract each file:
+
   ```bash
   cd "/Users/kunal/Projects-New/Valley Wine & Spirits"
   mkdir -p src/lib/email/templates src/lib/email/__tests__
@@ -627,6 +657,7 @@ Carry over verbatim from Phase B Task 3 + Phase C Task 8 (the confirmation email
   ```
 
 - [ ] **Step 2:** Verify tests pass:
+
   ```bash
   npx vitest run src/lib/email
   # expect 4/4 tests pass
@@ -647,6 +678,7 @@ Carry over verbatim from Phase B Task 3 + Phase C Task 8 (the confirmation email
 Build the seven core primitives in one go. Each is small, server-renderable, and consumed throughout the rest of the project.
 
 **Files:**
+
 - `src/components/ui/Button.tsx`
 - `src/components/ui/Chip.tsx`
 - `src/components/ui/Field.tsx`
@@ -705,18 +737,21 @@ Carry over the Phase A age-gate cookie helpers + focus-trap modal from `phase-c/
 **Files:** `src/lib/legal/age-gate.ts`, `src/components/ui/AgeGate.tsx`, `src/components/ui/AgeGateClient.tsx`.
 
 - [ ] **Step 1:** Copy cookie helpers verbatim:
+
   ```bash
   mkdir -p src/lib/legal
   git show phase-c/admin-dashboard:src/lib/legal/age-gate.ts > src/lib/legal/age-gate.ts
   ```
 
 - [ ] **Step 2:** Copy `AgeGate.tsx` and `AgeGateClient.tsx` verbatim, then restyle:
+
   ```bash
   git show phase-c/admin-dashboard:src/components/ui/AgeGate.tsx > src/components/ui/AgeGate.tsx
   git show phase-c/admin-dashboard:src/components/ui/AgeGateClient.tsx > src/components/ui/AgeGateClient.tsx
   ```
 
   Then update `AgeGateClient.tsx`:
+
   - Modal container: `bg-surface-container/95 backdrop-blur-md` (instead of `bg-ink/95`)
   - Eyebrow: `text-label-caps text-secondary` ("A QUICK CHECK")
   - Headline: `font-display text-headline-md text-on-surface`
@@ -744,14 +779,15 @@ Carry over the Phase A age-gate cookie helpers + focus-trap modal from `phase-c/
 - [ ] **Step 1:** Create `HeroSection.tsx` — full-bleed dark hero. Props: `kicker`, `headline`, `subhead`, `primaryCta`, `secondaryCta`, `backgroundImage?`. If `backgroundImage` is not supplied, render a radial-gradient placeholder centered on `surface-container-low` blending into `surface`. The hero takes ~80vh on desktop, 60vh on mobile.
 
 - [ ] **Step 2:** Replace `app/page.tsx` with the real home page:
+
   ```tsx
   import { TopNav } from "@/components/ui/TopNav";
   import { Footer } from "@/components/ui/Footer";
   import { HeroSection } from "@/components/ui/HeroSection";
-  import { ProductGrid } from "@/components/ui/ProductGrid";        // will land in R4-3
+  import { ProductGrid } from "@/components/ui/ProductGrid"; // will land in R4-3
   import { SectionHeading } from "@/components/ui/SectionHeading";
   import { Container } from "@/components/ui/Container";
-  import { GoogleMap } from "@/components/ui/GoogleMap";              // simple iframe wrapper (small component)
+  import { GoogleMap } from "@/components/ui/GoogleMap"; // simple iframe wrapper (small component)
   import { buildMetadata } from "@/lib/seo/metadata";
   import { getFeaturedProducts } from "@/lib/db/products";
   import hero from "@/content/hero.json";
@@ -797,12 +833,17 @@ Carry over the Phase A age-gate cookie helpers + focus-trap modal from `phase-c/
 
           <section className="py-section-sm md:py-section">
             <Container>
-              <SectionHeading eyebrow={hero.visitSection.eyebrow} headline={hero.visitSection.headline} />
+              <SectionHeading
+                eyebrow={hero.visitSection.eyebrow}
+                headline={hero.visitSection.headline}
+              />
               <div className="mt-12 grid gap-12 md:grid-cols-2">
                 <div className="rounded bg-surface-container p-8">
                   <p className="text-body-md text-on-surface">
-                    {store.addressLine1}<br />
-                    {store.city}, {store.state} {store.zip}<br />
+                    {store.addressLine1}
+                    <br />
+                    {store.city}, {store.state} {store.zip}
+                    <br />
                     <a href={`tel:${store.phoneTel}`} className="text-secondary hover:underline">
                       {store.phone}
                     </a>
@@ -811,7 +852,9 @@ Carry over the Phase A age-gate cookie helpers + focus-trap modal from `phase-c/
                     {store.hours.map((h) => (
                       <div key={h.days} className="contents">
                         <dt className="text-on-surface">{h.days}</dt>
-                        <dd className="text-on-surface-variant">{h.open} – {h.close}</dd>
+                        <dd className="text-on-surface-variant">
+                          {h.open} – {h.close}
+                        </dd>
                       </div>
                     ))}
                   </dl>
@@ -832,6 +875,7 @@ Carry over the Phase A age-gate cookie helpers + focus-trap modal from `phase-c/
 - [ ] **Step 4:** `npm run build` should succeed (ProductGrid will be in R4-3 — until then stub it as a `<div>` containing each product's name + price; iterate when R4-3 lands). Actually: implement `ProductCard` + `ProductGrid` here in R4-1 since the home needs them too — see R4-3 step 1 below for the canonical implementation. Or write a minimal version for home use and refine in R4-3.
 
   **Simpler approach:** combine R4-1 and R4-3's `ProductCard`/`ProductGrid` into one commit:
+
   - Create `src/components/ui/ProductCard.tsx` (Stitch-style: borderless on `surface-container` with bottle image centered, name centered Caslon below, region in `label-caps text-on-surface-variant`, price oak underneath).
   - Create `src/components/ui/ProductGrid.tsx` (responsive 2-col mobile, 3-col tablet, 3-col desktop; empty-state message).
   - Then proceed.
@@ -879,6 +923,7 @@ Restyle Phase A's content pages with the new tokens. Each page: TopNav (with `to
 - [ ] **Step 3:** `Pagination.tsx` — numbered buttons with ellipsis. Reads current page from URL `?page=N`, exposes prev/next + numbered links. Use `<Link>` from `next/link` so clicks preserve other URL params.
 
 - [ ] **Step 4:** `app/collections/page.tsx`:
+
   ```tsx
   import { Container } from "@/components/ui/Container";
   import { TopNav } from "@/components/ui/TopNav";
@@ -903,15 +948,20 @@ Restyle Phase A's content pages with the new tokens. Each page: TopNav (with `to
     searchParams,
   }: {
     searchParams: Promise<{
-      category?: string; region?: string; priceMin?: string; priceMax?: string;
-      sort?: string; page?: string;
+      category?: string;
+      region?: string;
+      priceMin?: string;
+      priceMax?: string;
+      sort?: string;
+      page?: string;
     }>;
   }) {
     const sp = await searchParams;
     const filter = {
       category:
         sp.category === "WINE" || sp.category === "SPIRIT" || sp.category === "BEER"
-          ? sp.category : undefined,
+          ? sp.category
+          : undefined,
       region: sp.region,
       minPriceCents: sp.priceMin ? Number(sp.priceMin) : undefined,
       maxPriceCents: sp.priceMax ? Number(sp.priceMax) : undefined,
@@ -925,10 +975,12 @@ Restyle Phase A's content pages with the new tokens. Each page: TopNav (with `to
     // Compute counts for the rail
     const allUnfiltered = await getAllAvailableProducts();
     const categoryCounts = allUnfiltered.reduce<Record<string, number>>((acc, p) => {
-      acc[p.category] = (acc[p.category] || 0) + 1; return acc;
+      acc[p.category] = (acc[p.category] || 0) + 1;
+      return acc;
     }, {});
     const regionCounts = allUnfiltered.reduce<Record<string, number>>((acc, p) => {
-      if (p.region) acc[p.region] = (acc[p.region] || 0) + 1; return acc;
+      if (p.region) acc[p.region] = (acc[p.region] || 0) + 1;
+      return acc;
     }, {});
 
     return (
@@ -979,12 +1031,13 @@ Restyle Phase A's content pages with the new tokens. Each page: TopNav (with `to
 The detail page layout mirrors the Stitch design: two-column on desktop, image left + details right. The "Add to Collection" button is a client component because it touches `sessionStorage`.
 
 - [ ] **Step 1:** Create `AddToCollectionButton.client.tsx`:
+
   ```tsx
   "use client";
 
   import { useRouter } from "next/navigation";
   import { Button } from "@/components/ui/Button";
-  import { setCart } from "@/lib/cart/store";   // lands in R5-1
+  import { setCart } from "@/lib/cart/store"; // lands in R5-1
 
   interface Props {
     slug: string;
@@ -998,17 +1051,23 @@ The detail page layout mirrors the Stitch design: two-column on desktop, image l
       setCart({ slug, name, heroPhoto, priceDollars, qty: 1 });
       router.push("/reserve");
     }
-    return <Button onClick={add} variant="primary">Add to Collection</Button>;
+    return (
+      <Button onClick={add} variant="primary">
+        Add to Collection
+      </Button>
+    );
   }
   ```
 
   The `setCart` import will fail until R5-1 lands. Either:
+
   - (a) Reorder so R5-1 lands before R4-4, OR
   - (b) Temporarily inline the sessionStorage call here and refactor later.
 
   **Choose (a) — implement R5-1 first so R4-4's button works cleanly. Move R5-1 inline here as a prerequisite step.**
 
 - [ ] **Step 2 (R5-1 prerequisite):** Create `src/lib/cart/store.ts`:
+
   ```ts
   "use client";
 
@@ -1069,7 +1128,12 @@ The detail page layout mirrors the Stitch design: two-column on desktop, image l
     const { slug } = await params;
     const p = await getProductBySlug(slug);
     if (!p) return buildMetadata({ title: "Not found", path: `/c/${slug}` });
-    return buildMetadata({ title: p.name, description: p.story, path: `/c/${slug}`, ogImage: p.heroPhoto });
+    return buildMetadata({
+      title: p.name,
+      description: p.story,
+      path: `/c/${slug}`,
+      ogImage: p.heroPhoto,
+    });
   }
 
   export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -1088,11 +1152,14 @@ The detail page layout mirrors the Stitch design: two-column on desktop, image l
         <TopNav />
         <main className="bg-surface py-section-sm md:py-section">
           <Container>
-            <Link href="/collections" className="text-label-caps text-on-surface-variant hover:text-secondary">
+            <Link
+              href="/collections"
+              className="text-label-caps text-on-surface-variant hover:text-secondary"
+            >
               ← Back to collections
             </Link>
             <div className="mt-8 grid gap-12 md:grid-cols-2 md:items-start">
-              <div className="relative aspect-[3/4] rounded bg-surface-container overflow-hidden">
+              <div className="relative aspect-[3/4] overflow-hidden rounded bg-surface-container">
                 <Image
                   src={p.heroPhoto}
                   alt={p.name}
@@ -1105,11 +1172,12 @@ The detail page layout mirrors the Stitch design: two-column on desktop, image l
               <div>
                 <div className="flex items-center gap-3">
                   {p.featured && <Chip variant="oak-outline">LIMITED EDITION</Chip>}
-                  <span className="text-label-caps text-on-surface-variant uppercase">
-                    {eyebrow}{p.vintage ? ` · ${p.vintage}` : ""}
+                  <span className="text-label-caps uppercase text-on-surface-variant">
+                    {eyebrow}
+                    {p.vintage ? ` · ${p.vintage}` : ""}
                   </span>
                 </div>
-                <h1 className="mt-6 font-display text-display-lg-mobile md:text-headline-md md:!text-[48px] !leading-[1.1]">
+                <h1 className="mt-6 font-display text-display-lg-mobile !leading-[1.1] md:!text-[48px] md:text-headline-md">
                   {p.name}
                 </h1>
                 <p className="mt-6 text-body-md text-on-surface-variant">{p.story}</p>
@@ -1124,7 +1192,7 @@ The detail page layout mirrors the Stitch design: two-column on desktop, image l
                       {Object.entries(tastingProfile).map(([k, v]) =>
                         v ? (
                           <div key={k} className="grid grid-cols-[max-content_1fr] gap-x-6">
-                            <dt className="text-label-caps text-on-surface-variant pt-0.5">{k}</dt>
+                            <dt className="pt-0.5 text-label-caps text-on-surface-variant">{k}</dt>
                             <dd>{v}</dd>
                           </div>
                         ) : null,
@@ -1171,6 +1239,7 @@ The detail page layout mirrors the Stitch design: two-column on desktop, image l
 ## Task R5-1: Reserve funnel — 3 steps + API + confirmation
 
 **Files:**
+
 - `app/reserve/page.tsx` — step 1 (contact)
 - `app/reserve/pickup/page.tsx` — step 2
 - `app/reserve/review/page.tsx` — step 3
@@ -1184,6 +1253,7 @@ The detail page layout mirrors the Stitch design: two-column on desktop, image l
 - [ ] **Step 1:** Create `app/reserve/Layout.client.tsx` — a small client component used in each step's page to render a centered Caslon wordmark + a `ReserveStepper` showing 1/2/3 active.
 
 - [ ] **Step 2:** Implement the draft store next to the cart store. Append to `src/lib/cart/store.ts`:
+
   ```ts
   export interface ReserveDraft {
     customerName?: string;
@@ -1193,12 +1263,19 @@ The detail page layout mirrors the Stitch design: two-column on desktop, image l
     notes?: string;
   }
   const DRAFT_KEY = "vws.reserve.draft";
-  export function getDraft(): ReserveDraft { /* JSON.parse w/ try-catch */ }
-  export function setDraft(patch: ReserveDraft): void { /* shallow-merge + write */ }
-  export function clearDraft(): void { /* sessionStorage.removeItem */ }
+  export function getDraft(): ReserveDraft {
+    /* JSON.parse w/ try-catch */
+  }
+  export function setDraft(patch: ReserveDraft): void {
+    /* shallow-merge + write */
+  }
+  export function clearDraft(): void {
+    /* sessionStorage.removeItem */
+  }
   ```
 
 - [ ] **Step 3:** Build the three step pages. Each step is a client component (because of `sessionStorage` + react-hook-form):
+
   - Step 1 (`/reserve/page.tsx`): Contact form (name, email, phone). Right-rail order summary reads `getCart()` on mount; if no cart item, render a "Pick a bottle first" CTA back to `/collections`. Continue → `/reserve/pickup`.
   - Step 2 (`/reserve/pickup/page.tsx`): SegmentedControl for `pickupWindow` + textarea for `notes`. Back / Continue.
   - Step 3 (`/reserve/review/page.tsx`): Renders a read-only summary of cart + draft. Each section has an "Edit" link to its step. Submit POSTs to `/api/reservations`.
@@ -1208,6 +1285,7 @@ The detail page layout mirrors the Stitch design: two-column on desktop, image l
 - [ ] **Step 5:** Build `/api/reservations/route.ts` — copy verbatim from Phase B Task 4. The payload schema, dedupe logic, and email-fire-and-forget all carry over unchanged.
 
 - [ ] **Step 6:** Verify build succeeds and manually walk the flow with `npm run dev`:
+
   - Add a product to cart from `/c/[slug]`.
   - Go through `/reserve` → `/reserve/pickup` → `/reserve/review`.
   - Submit; confirm `/reserve/confirm/[id]` renders with correct data.
@@ -1227,12 +1305,14 @@ Carry over Phase C Tasks 1–4 (auth deps, config, middleware, login pages) with
 **Files:** `src/lib/auth/*`, `src/lib/db/admin-users.ts`, `app/api/auth/[...nextauth]/route.ts`, `middleware.ts`, `app/admin/(auth)/login/page.tsx`, `app/admin/(auth)/login/check-email/page.tsx`.
 
 - [ ] **Step 1:** Install Auth.js + nodemailer:
+
   ```bash
   npm install next-auth@5.0.0-beta.25 nodemailer@^6.10
   npm install --save-dev @types/nodemailer@^6.4
   ```
 
 - [ ] **Step 2:** Carry over `src/lib/auth/*` and `app/api/auth/[...nextauth]/route.ts` and `middleware.ts` from `phase-c/admin-dashboard` verbatim:
+
   ```bash
   mkdir -p src/lib/auth
   for f in config.ts auth.ts session.ts magic-link-email.ts types.d.ts; do
@@ -1246,10 +1326,12 @@ Carry over Phase C Tasks 1–4 (auth deps, config, middleware, login pages) with
   (`admin-users.ts` already landed in R2-2.)
 
 - [ ] **Step 3:** Build the two login pages in the restyled palette. Use route groups so the (auth) pages bypass the (dashboard) layout's `requireAdminSession`:
+
   - `app/admin/(auth)/login/page.tsx` — Caslon "Sign in." + UnderlineInput for email + oak "Email me a sign-in link" button. Server action calls `signIn("nodemailer", ...)`.
   - `app/admin/(auth)/login/check-email/page.tsx` — Caslon "A link is on its way." + sub-copy.
 
 - [ ] **Step 4:** Add admin allow-list + AUTH_SECRET to `.env.local`:
+
   ```bash
   echo "AUTH_SECRET=\"$(openssl rand -base64 32)\"" >> .env.local
   echo "AUTH_URL=\"http://localhost:3000\"" >> .env.local
@@ -1257,6 +1339,7 @@ Carry over Phase C Tasks 1–4 (auth deps, config, middleware, login pages) with
   ```
 
   And seed the admin row:
+
   ```bash
   SEED_ADMIN_EMAIL="snktcodes@gmail.com" npx tsx --env-file=.env.local prisma/seed.ts
   ```
@@ -1274,6 +1357,7 @@ Carry over Phase C Tasks 1–4 (auth deps, config, middleware, login pages) with
 Carry over Phase C Tasks 5–8 (data layer extensions already done in R2-2; restyle the UI).
 
 **Files:**
+
 - `app/admin/(dashboard)/layout.tsx`
 - `app/admin/(dashboard)/page.tsx`
 - `app/admin/(dashboard)/r/[id]/page.tsx`
@@ -1285,6 +1369,7 @@ Carry over Phase C Tasks 5–8 (data layer extensions already done in R2-2; rest
 - `src/components/admin/StaffNotesForm.tsx`
 
 - [ ] **Step 1:** Build each component restyled to Material-3 tokens:
+
   - `AdminLayout.tsx` — top bar with brand "Valley Wine & Spirits · Admin" + email/role + sign-out. Surface: `surface-container` for the bar, `surface` for the body.
   - `StatusBadge.tsx` — small pill with color per status: PENDING `tertiary-container`, CONFIRMED `secondary-container`, PICKED_UP `surface-container-highest`, CANCELLED `error-container`, NO_SHOW `surface-container-low`.
   - `StatusTabs.tsx` — bordered nav with active state (underline in `secondary`).
@@ -1312,6 +1397,7 @@ Carry over Phase B Task 9 + Phase C Task 9 e2e specs, but update selectors/regex
 **Files:** Everything under `e2e/` plus `playwright.config.ts`.
 
 - [ ] **Step 1:** Copy `playwright.config.ts` and the existing `e2e/_fixtures/*` verbatim from `phase-c`:
+
   ```bash
   git show phase-c/admin-dashboard:playwright.config.ts > playwright.config.ts
   mkdir -p e2e/_fixtures
@@ -1320,6 +1406,7 @@ Carry over Phase B Task 9 + Phase C Task 9 e2e specs, but update selectors/regex
   ```
 
 - [ ] **Step 2:** Write the new spec files (mostly carry-overs with refreshed selectors):
+
   - `e2e/age-gate.spec.ts` — copy from Phase C; selectors target `role="dialog"` named "are you 21" which the restyled modal still produces.
   - `e2e/home.spec.ts` — new — asserts the hero headline + featured-section heading are visible.
   - `e2e/collections.spec.ts` — copy from Phase B with selector tweaks (`role="heading", name: /curated collections/i`).
@@ -1329,6 +1416,7 @@ Carry over Phase B Task 9 + Phase C Task 9 e2e specs, but update selectors/regex
   - `e2e/a11y.spec.ts` — extend with the new public routes: `/`, `/visit`, `/heritage`, `/privacy`, `/terms`, `/collections`, `/c/castelletto-sangiovese-2019`, `/reserve`.
 
 - [ ] **Step 3:** Run:
+
   ```bash
   npx playwright test --project=chromium 2>&1 | tail -20
   ```
@@ -1348,6 +1436,7 @@ Carry over Phase B Task 9 + Phase C Task 9 e2e specs, but update selectors/regex
 **Files:** `app/api/health/route.ts`, `lighthouserc.json`, `.github/workflows/ci.yml`, `vercel.json`.
 
 - [ ] **Step 1:** Carry over all four files verbatim from `phase-c/admin-dashboard`:
+
   ```bash
   git show phase-c/admin-dashboard:app/api/health/route.ts > app/api/health/route.ts
   git show phase-c/admin-dashboard:lighthouserc.json > lighthouserc.json
@@ -1357,6 +1446,7 @@ Carry over Phase B Task 9 + Phase C Task 9 e2e specs, but update selectors/regex
   ```
 
 - [ ] **Step 2:** Update `lighthouserc.json` URLs to the new routes:
+
   ```json
   "url": [
     "http://localhost:3000/",
@@ -1366,6 +1456,7 @@ Carry over Phase B Task 9 + Phase C Task 9 e2e specs, but update selectors/regex
   ```
 
 - [ ] **Step 3:** Run the full gauntlet:
+
   ```bash
   npm run lint
   npm run typecheck
@@ -1375,6 +1466,7 @@ Carry over Phase B Task 9 + Phase C Task 9 e2e specs, but update selectors/regex
   ```
 
 - [ ] **Step 4:** Tag:
+
   ```bash
   git tag -a redesign-v0.1 -m "Stitch redesign — Valley Wine & Spirits on dark Material-3 palette"
   ```

@@ -3,9 +3,7 @@ import { test, expect } from "@playwright/test";
 // The age gate is injected at the root layout level (including /admin routes).
 // Set the cookie so it doesn't block interactions in admin tests.
 test.beforeEach(async ({ context }) => {
-  await context.addCookies([
-    { name: "vws_age_ok", value: "1", domain: "localhost", path: "/" },
-  ]);
+  await context.addCookies([{ name: "vws_age_ok", value: "1", domain: "localhost", path: "/" }]);
 });
 
 test("/admin without session redirects to /admin/login", async ({ page }) => {

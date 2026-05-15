@@ -3,8 +3,7 @@ import type { Metadata } from "next";
 const SITE = {
   name: "Valley Wine & Spirits",
   url: "https://valleywineandspirits.com",
-  description:
-    "A neighborhood cellar in Naugatuck. Thirty bottles, each chosen with intention.",
+  description: "A neighborhood cellar in Naugatuck. Thirty bottles, each chosen with intention.",
 };
 
 export function buildMetadata(input: {
