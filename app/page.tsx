@@ -1,13 +1,100 @@
+import { TopNav } from "@/components/ui/TopNav";
+import { Footer } from "@/components/ui/Footer";
+import { HeroSection } from "@/components/ui/HeroSection";
+import { ProductGrid } from "@/components/ui/ProductGrid";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Container } from "@/components/ui/Container";
+import { GoogleMap } from "@/components/ui/GoogleMap";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { getFeaturedProducts } from "@/lib/db/products";
+import hero from "@/content/hero.json";
+import store from "@/content/store.json";
 
 export const metadata = buildMetadata({ path: "/" });
+export const revalidate = 3600;
 
-export default function Page() {
+export default async function HomePage() {
+  const featured = await getFeaturedProducts();
   return (
-    <main className="grid min-h-screen place-items-center px-6">
-      <h1 className="font-display text-display-lg-mobile md:text-display-lg">
-        Valley Wine &amp; Spirits
-      </h1>
-    </main>
+    <>
+      <TopNav />
+      <main className="bg-surface text-on-surface">
+        <HeroSection
+          kicker={hero.kicker}
+          headline={hero.headline}
+          subhead={hero.subhead}
+          primaryCta={hero.primaryCta}
+          secondaryCta={hero.secondaryCta}
+        />
+
+        <section className="py-section-sm md:py-section">
+          <Container>
+            <SectionHeading
+              eyebrow={hero.featuredSection.eyebrow}
+              headline={hero.featuredSection.headline}
+              subhead={hero.featuredSection.subhead}
+              align="center"
+            />
+            <div className="mt-12">
+              <ProductGrid products={featured.slice(0, 3)} columns="three" />
+            </div>
+          </Container>
+        </section>
+
+        <section className="bg-surface-container-low py-section-sm md:py-section">
+          <Container>
+            <div className="mx-auto max-w-prose text-center">
+              <p className="text-label-caps uppercase text-secondary">
+                {hero.heritageSection.eyebrow}
+              </p>
+              <h2 className="mt-3 font-display text-headline-md md:text-display-lg-mobile">
+                {hero.heritageSection.headline}
+              </h2>
+              <p className="mt-6 text-body-lg text-on-surface-variant">
+                {hero.heritageSection.body}
+              </p>
+            </div>
+          </Container>
+        </section>
+
+        <section className="py-section-sm md:py-section">
+          <Container>
+            <SectionHeading
+              eyebrow={hero.visitSection.eyebrow}
+              headline={hero.visitSection.headline}
+              align="center"
+            />
+            <div className="mt-12 grid gap-12 md:grid-cols-2">
+              <div className="rounded bg-surface-container p-8">
+                <p className="text-body-md text-on-surface">
+                  {store.addressLine1}
+                  <br />
+                  {store.city}, {store.state} {store.zip}
+                  <br />
+                  <a
+                    href={`tel:${store.phoneTel}`}
+                    className="text-secondary transition-colors duration-300 hover:text-tertiary"
+                  >
+                    {store.phone}
+                  </a>
+                </p>
+                <dl className="mt-6 grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-body-md">
+                  {store.hours.map((h) => (
+                    <div key={h.days} className="contents">
+                      <dt className="text-on-surface">{h.days}</dt>
+                      <dd className="text-on-surface-variant">
+                        {h.open} – {h.close}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <GoogleMap />
+            </div>
+          </Container>
+        </section>
+      </main>
+      <Footer />
+    </>
   );
 }
