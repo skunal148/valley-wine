@@ -3,6 +3,7 @@ import { Footer } from "@/components/ui/Footer";
 import { Container } from "@/components/ui/Container";
 import { ProductGrid } from "@/components/ui/ProductGrid";
 import { Pagination } from "@/components/ui/Pagination";
+import { MotionStagger, MotionStaggerItem } from "@/components/ui/MotionStagger";
 import { getAllAvailableProducts, type ProductView, type ProductFilter } from "@/lib/db/products";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { FilterRail } from "./FilterRail.client";
@@ -106,8 +107,8 @@ export default async function CollectionsPage({
         <Container>
           <div className="grid gap-12 md:grid-cols-[260px_1fr]">
             <FilterRail categoryCounts={categoryCounts} priceBucketCounts={priceBucketCounts} />
-            <div>
-              <div className="flex flex-wrap items-end justify-between gap-4">
+            <MotionStagger whileInView={false} stagger={0.1}>
+              <MotionStaggerItem>
                 <div>
                   <h1 className="font-display text-headline-md md:text-display-lg-mobile">
                     Curated Collections
@@ -116,18 +117,24 @@ export default async function CollectionsPage({
                     Explore our selection of exceptionally aged spirits and hand-picked bottles.
                   </p>
                 </div>
-                <SortSelect />
-              </div>
-              <p className="mt-6 text-label-caps uppercase text-on-surface-variant">
-                {filtered.length} {filtered.length === 1 ? "bottle" : "bottles"}
-              </p>
-              <div className="mt-8">
+              </MotionStaggerItem>
+              <MotionStaggerItem>
+                <div className="flex flex-wrap items-end justify-between gap-4">
+                  <p className="text-label-caps uppercase text-on-surface-variant">
+                    {filtered.length} {filtered.length === 1 ? "bottle" : "bottles"}
+                  </p>
+                  <SortSelect />
+                </div>
+              </MotionStaggerItem>
+              <MotionStaggerItem>
                 <ProductGrid products={paged} columns="three" />
-              </div>
-              <div className="mt-12 flex justify-center">
-                <Pagination currentPage={page} totalPages={totalPages} buildHref={buildHref} />
-              </div>
-            </div>
+              </MotionStaggerItem>
+              <MotionStaggerItem>
+                <div className="mt-12 flex justify-center">
+                  <Pagination currentPage={page} totalPages={totalPages} buildHref={buildHref} />
+                </div>
+              </MotionStaggerItem>
+            </MotionStagger>
           </div>
         </Container>
       </main>

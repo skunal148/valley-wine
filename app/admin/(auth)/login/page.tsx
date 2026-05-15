@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { Field } from "@/components/ui/Field";
 import { UnderlineInput } from "@/components/ui/UnderlineInput";
 import { Button } from "@/components/ui/Button";
-import { Link } from "next-view-transitions";
+import Link from "next/link";
 
 export const metadata = buildMetadata({ title: "Admin sign-in", path: "/admin/login" });
 

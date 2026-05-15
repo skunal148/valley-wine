@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect } from "react";
 import { Button } from "./Button";
+import { MotionWords } from "./MotionWords";
 
 interface CTA {
   label: string;
@@ -35,12 +36,9 @@ export function HeroContent({ kicker, headline, subhead, primaryCta, secondaryCt
 
   const item = skipInitial
     ? { initial: false as const, animate: { opacity: 1, y: 0 } }
-    : {
-        initial: { opacity: 0, y: 16 },
-        animate: { opacity: 1, y: 0 },
-      };
+    : { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 } };
   const transition = (delay: number) =>
-    skipInitial ? { duration: 0 } : { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] as const };
+    skipInitial ? { duration: 0 } : { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const };
 
   return (
     <div className="mx-auto max-w-2xl text-center">
@@ -51,24 +49,26 @@ export function HeroContent({ kicker, headline, subhead, primaryCta, secondaryCt
       >
         {kicker}
       </motion.span>
-      <motion.h1
-        {...item}
-        transition={transition(0.15)}
+      <h1
         id="hero-headline"
         className="mt-8 font-display text-display-lg-mobile leading-[1.1] md:text-display-lg"
       >
-        {headline}
-      </motion.h1>
+        {skipInitial ? (
+          <span>{headline}</span>
+        ) : (
+          <MotionWords text={headline} stagger={0.09} delay={0.15} standalone />
+        )}
+      </h1>
       <motion.p
         {...item}
-        transition={transition(0.3)}
+        transition={transition(0.8)}
         className="mx-auto mt-6 max-w-xl text-body-lg text-on-surface-variant"
       >
         {subhead}
       </motion.p>
       <motion.div
         {...item}
-        transition={transition(0.45)}
+        transition={transition(0.95)}
         className="mt-10 flex flex-wrap justify-center gap-4"
       >
         <Button href={primaryCta.href} variant="primary">

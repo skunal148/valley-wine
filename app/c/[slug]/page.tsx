@@ -1,11 +1,13 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { Link } from "next-view-transitions";
+import Link from "next/link";
 import { TopNav } from "@/components/ui/TopNav";
 import { Footer } from "@/components/ui/Footer";
 import { Container } from "@/components/ui/Container";
 import { Chip } from "@/components/ui/Chip";
 import { PriceTag } from "@/components/ui/PriceTag";
+import { MotionStagger, MotionStaggerItem } from "@/components/ui/MotionStagger";
+import { MotionWords } from "@/components/ui/MotionWords";
 import { AddToCollectionButton } from "./AddToCollectionButton.client";
 import { getProductBySlug, getProductSlugs } from "@/lib/db/products";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -66,54 +68,68 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 priority
               />
             </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-3">
-                {product.featured && <Chip variant="oak-outline">LIMITED EDITION</Chip>}
-                <span className="text-label-caps uppercase text-on-surface-variant">
-                  {(product.subcategory ?? product.category).toUpperCase()}
-                  {product.vintage ? ` · VINTAGE ${product.vintage}` : ""}
-                </span>
-              </div>
-              <h1 className="mt-6 font-display text-display-lg-mobile leading-tight md:text-[48px]">
-                {product.name}
-              </h1>
-              <p className="mt-6 text-body-md text-on-surface-variant">{product.story}</p>
-              <div className="mt-6">
-                <PriceTag priceDollars={product.priceDollars} volumeMl={product.volumeMl} />
-              </div>
+            <MotionStagger whileInView={false} stagger={0.12}>
+              <MotionStaggerItem>
+                <div className="flex flex-wrap items-center gap-3">
+                  {product.featured && <Chip variant="oak-outline">LIMITED EDITION</Chip>}
+                  <span className="text-label-caps uppercase text-on-surface-variant">
+                    {(product.subcategory ?? product.category).toUpperCase()}
+                    {product.vintage ? ` · VINTAGE ${product.vintage}` : ""}
+                  </span>
+                </div>
+              </MotionStaggerItem>
+              <MotionStaggerItem>
+                <h1 className="mt-6 font-display text-display-lg-mobile leading-tight md:text-[48px]">
+                  <MotionWords text={product.name} stagger={0.07} />
+                </h1>
+              </MotionStaggerItem>
+              <MotionStaggerItem>
+                <p className="mt-6 text-body-md text-on-surface-variant">{product.story}</p>
+              </MotionStaggerItem>
+              <MotionStaggerItem>
+                <div className="mt-6">
+                  <PriceTag priceDollars={product.priceDollars} volumeMl={product.volumeMl} />
+                </div>
+              </MotionStaggerItem>
 
               {tasting ? (
-                <div className="mt-10 border-t border-outline-variant pt-8">
-                  <h2 className="text-label-caps uppercase text-secondary">Tasting Profile</h2>
-                  <dl className="mt-4 space-y-3 text-body-md">
-                    {tasting.map((row) => (
-                      <div key={row.key} className="grid grid-cols-[max-content_1fr] gap-x-6">
-                        <dt className="pt-0.5 text-label-caps uppercase text-on-surface-variant">
-                          {row.key}
-                        </dt>
-                        <dd className="text-on-surface">{row.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
+                <MotionStaggerItem>
+                  <div className="mt-10 border-t border-outline-variant pt-8">
+                    <h2 className="text-label-caps uppercase text-secondary">Tasting Profile</h2>
+                    <dl className="mt-4 space-y-3 text-body-md">
+                      {tasting.map((row) => (
+                        <div key={row.key} className="grid grid-cols-[max-content_1fr] gap-x-6">
+                          <dt className="pt-0.5 text-label-caps uppercase text-on-surface-variant">
+                            {row.key}
+                          </dt>
+                          <dd className="text-on-surface">{row.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </MotionStaggerItem>
               ) : (
                 product.notes.length > 0 && (
-                  <div className="mt-10 border-t border-outline-variant pt-8">
-                    <h2 className="text-label-caps uppercase text-secondary">Notes</h2>
-                    <p className="mt-2 text-body-md text-on-surface">{product.notes.join(" · ")}</p>
-                  </div>
+                  <MotionStaggerItem>
+                    <div className="mt-10 border-t border-outline-variant pt-8">
+                      <h2 className="text-label-caps uppercase text-secondary">Notes</h2>
+                      <p className="mt-2 text-body-md text-on-surface">{product.notes.join(" · ")}</p>
+                    </div>
+                  </MotionStaggerItem>
                 )
               )}
 
-              <div className="mt-12">
-                <AddToCollectionButton
-                  slug={product.slug}
-                  name={product.name}
-                  heroPhoto={product.heroPhoto}
-                  priceDollars={product.priceDollars}
-                />
-              </div>
-            </div>
+              <MotionStaggerItem>
+                <div className="mt-12">
+                  <AddToCollectionButton
+                    slug={product.slug}
+                    name={product.name}
+                    heroPhoto={product.heroPhoto}
+                    priceDollars={product.priceDollars}
+                  />
+                </div>
+              </MotionStaggerItem>
+            </MotionStagger>
           </div>
         </Container>
       </main>

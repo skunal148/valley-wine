@@ -1,4 +1,4 @@
-import { Link } from "next-view-transitions";
+import Link from "next/link";
 import { listReservations, type ReservationStatus } from "@/lib/db/reservations";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { StatusTabs } from "@/components/admin/StatusTabs";

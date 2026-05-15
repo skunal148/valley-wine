@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { Link } from "next-view-transitions";
+import Link from "next/link";
 import { getReservationById } from "@/lib/db/reservations";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { StatusControls } from "@/components/admin/StatusControls";

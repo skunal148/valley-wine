@@ -1,4 +1,4 @@
-import { Link } from "next-view-transitions";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { signOut } from "@/lib/auth/auth";
 import { Container } from "@/components/ui/Container";

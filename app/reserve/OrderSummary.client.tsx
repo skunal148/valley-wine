@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Link } from "next-view-transitions";
+import Link from "next/link";
 import { getCart, type CartItem } from "@/lib/cart/store";
 
 export function OrderSummary() {
