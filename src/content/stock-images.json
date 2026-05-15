@@ -180,5 +180,18 @@
     "photographerUrl": "https://unsplash.com/@ian_stefano",
     "photoUrl": "https://unsplash.com/photos/brown-and-black-labeled-bottle-RQ1D4LgtIFk",
     "filename": "beer-2.webp"
+  },
+  {
+    "id": "hero-whiskey",
+    "unsplashId": "4aWCVJA2uSo",
+    "unsplashNumericId": "1571104508999-893933ded431",
+    "category": "HERO",
+    "subcategory": null,
+    "description": "Vintage crystal glass of bourbon whiskey by outdoor campfire, dark moody",
+    "photographer": "Thomas Park",
+    "photographerHandle": "thomascpark",
+    "photographerUrl": "https://unsplash.com/@thomascpark",
+    "photoUrl": "https://unsplash.com/photos/clear-drinking-glass-with-orange-liquid-4aWCVJA2uSo",
+    "filename": "whiskey-hero.webp"
   }
 ]
