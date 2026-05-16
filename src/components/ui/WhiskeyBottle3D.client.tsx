@@ -1,9 +1,8 @@
 "use client";
 
-import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
-import { Environment, ContactShadows, Center } from "@react-three/drei";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Environment, ContactShadows, Center, useGLTF } from "@react-three/drei";
 import { Suspense, useEffect, useRef, useState } from "react";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Group, Object3D, Mesh, PerspectiveCamera } from "three";
 import { Box3, MathUtils, Vector3 } from "three";
 
@@ -18,7 +17,7 @@ interface BottleProps {
 
 function Bottle({ targetRotationY, isDragging }: BottleProps) {
   const groupRef = useRef<Group>(null);
-  const gltf = useLoader(GLTFLoader, MODEL_URL);
+  const gltf = useGLTF(MODEL_URL);
   const preparedRef = useRef(false);
 
   // Apply scale + shadow flags SYNCHRONOUSLY during render, before <Center>
@@ -175,3 +174,5 @@ export function WhiskeyBottle3D() {
     </div>
   );
 }
+
+useGLTF.preload(MODEL_URL);

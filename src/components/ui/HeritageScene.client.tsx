@@ -1,9 +1,8 @@
 "use client";
 
-import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
-import { Center, Environment, ContactShadows } from "@react-three/drei";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Center, Environment, ContactShadows, useGLTF } from "@react-three/drei";
 import { Suspense, useEffect, useRef, useState } from "react";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { Box3, MathUtils, Vector3 } from "three";
 import type { Group, Mesh, Object3D, PerspectiveCamera } from "three";
 
@@ -27,7 +26,7 @@ function choreography(p: number) {
 
 function Glass({ scrollRef }: SceneProps) {
   const groupRef = useRef<Group>(null);
-  const gltf = useLoader(GLTFLoader, GLASS_URL);
+  const gltf = useGLTF(GLASS_URL);
   const preparedRef = useRef(false);
 
   if (gltf.scene && !preparedRef.current) {
@@ -129,3 +128,5 @@ export function HeritageScene({ scrollRef }: SceneProps) {
     </div>
   );
 }
+
+useGLTF.preload(GLASS_URL);
