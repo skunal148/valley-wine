@@ -21,9 +21,25 @@ export function HeroSection(props: Props) {
       className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden pt-16"
       aria-labelledby="hero-headline"
     >
+      <video
+        aria-hidden
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        poster="/hero/whiskey-hero.webp"
+        className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-2xl"
+      >
+        <source src="/video/whiskey.mp4" type="video/mp4" />
+      </video>
       <div
         aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,_var(--surface-container-low)_0%,_var(--surface)_75%)]"
+        className="absolute inset-0 bg-surface/40"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,_transparent_0%,_var(--surface)_85%)]"
       />
       <Container className="relative z-10">
         <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12">
