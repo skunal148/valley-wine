@@ -27,14 +27,18 @@ function Bottle({ mouseX, mouseY }: BottleProps) {
     const center = new Vector3();
     box.getCenter(center);
 
-    // Scale so the bottle's tallest axis ~= 3 world units.
+    // Scale so the bottle's tallest axis ~= 2.0 world units. Smaller
+    // than the visible camera frustum so the auto-rotation never lets
+    // the corners clip the canvas edges.
     const longest = Math.max(size.x, size.y, size.z);
-    const targetHeight = 3;
+    const targetHeight = 2.0;
     const scale = targetHeight / longest;
     gltf.scene.scale.setScalar(scale);
+    // Center horizontally + depth; nudge down slightly so the bottle
+    // reads "grounded" with breathing room above for the cap.
     gltf.scene.position.set(
       -center.x * scale,
-      -center.y * scale,
+      -center.y * scale - 0.15,
       -center.z * scale,
     );
 
@@ -51,12 +55,12 @@ function Bottle({ mouseX, mouseY }: BottleProps) {
     const g = groupRef.current;
     if (!g) return;
     // Continuous slow auto-rotate so the bottle never feels static.
-    g.rotation.y += dt * 0.15;
+    g.rotation.y += dt * 0.08;
     // Mouse-driven tilt overlays the rotation.
-    const targetTiltX = mouseY.current * 0.25;
-    const targetTiltZ = -mouseX.current * 0.15;
-    g.rotation.x = MathUtils.lerp(g.rotation.x, targetTiltX, 0.06);
-    g.rotation.z = MathUtils.lerp(g.rotation.z, targetTiltZ, 0.06);
+    const targetTiltX = mouseY.current * 0.18;
+    const targetTiltZ = -mouseX.current * 0.1;
+    g.rotation.x = MathUtils.lerp(g.rotation.x, targetTiltX, 0.05);
+    g.rotation.z = MathUtils.lerp(g.rotation.z, targetTiltZ, 0.05);
   });
 
   return (
@@ -85,7 +89,7 @@ export function WhiskeyBottle3D() {
   return (
     <div className="relative h-full w-full">
       <Canvas
-        camera={{ position: [0, 0.2, 5.5], fov: 35 }}
+        camera={{ position: [0, 0.1, 6], fov: 30 }}
         dpr={[1, 2]}
         gl={{ antialias: true, alpha: true }}
         onCreated={() => setReady(true)}
@@ -97,11 +101,11 @@ export function WhiskeyBottle3D() {
           <Bottle mouseX={mouseX} mouseY={mouseY} />
           <Environment preset="warehouse" />
           <ContactShadows
-            position={[0, -1.6, 0]}
-            opacity={0.5}
-            scale={6}
-            blur={2.4}
-            far={2}
+            position={[0, -1.2, 0]}
+            opacity={0}
+            scale={4}
+            blur={3}
+            far={1.5}
           />
         </Suspense>
       </Canvas>
