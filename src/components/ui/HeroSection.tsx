@@ -34,7 +34,7 @@ export function HeroSection(props: Props) {
       <Container className="relative z-10">
         <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12">
           <HeroContent {...props} align="left" />
-          <div className="relative mx-auto aspect-[4/5] w-full max-h-[min(70vh,640px)] max-w-[clamp(320px,40vw,520px)]">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[clamp(320px,min(40vw,56vh),520px)]">
             <WhiskeyBottle3DMount />
           </div>
         </div>
