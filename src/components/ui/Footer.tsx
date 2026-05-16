@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "./Container";
+import { StoreStatusPill } from "./StoreStatus.client";
 import store from "@/content/store.json";
 
 export function Footer() {
@@ -23,6 +24,7 @@ export function Footer() {
                 {store.phone}
               </a>
             </p>
+            <StoreStatusPill />
           </div>
           <div>
             <h4 className="text-label-caps uppercase text-secondary">Hours</h4>
