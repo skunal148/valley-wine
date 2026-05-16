@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "./Button";
+import { MagneticWrap } from "./MagneticWrap.client";
 import { MotionWords } from "./MotionWords";
 
 interface CTA {
@@ -67,12 +68,16 @@ export function HeroContent({
         {subhead}
       </motion.p>
       <motion.div {...item} transition={transition(0.95)} className={ctaCls}>
-        <Button href={primaryCta.href} variant="primary">
-          {primaryCta.label}
-        </Button>
-        <Button href={secondaryCta.href} variant="ghost">
-          {secondaryCta.label}
-        </Button>
+        <MagneticWrap strength={0.35} range={130}>
+          <Button href={primaryCta.href} variant="primary">
+            {primaryCta.label}
+          </Button>
+        </MagneticWrap>
+        <MagneticWrap strength={0.25} range={110}>
+          <Button href={secondaryCta.href} variant="ghost">
+            {secondaryCta.label}
+          </Button>
+        </MagneticWrap>
       </motion.div>
     </div>
   );
