@@ -19,11 +19,12 @@ interface BottleProps {
 function Bottle({ targetRotationY, isDragging }: BottleProps) {
   const groupRef = useRef<Group>(null);
   const gltf = useLoader(GLTFLoader, MODEL_URL);
+  const preparedRef = useRef(false);
 
-  // Scale the GLB to a known world height. Centering is handled by <Center>
-  // so we don't have to compute the model's pivot ourselves.
-  useEffect(() => {
-    if (!gltf.scene) return;
+  // Apply scale + shadow flags SYNCHRONOUSLY during render, before <Center>
+  // measures bounds. Doing this in useEffect runs too late — Center reads
+  // the unscaled scene and the bottle ends up offset (cap clipping at top).
+  if (gltf.scene && !preparedRef.current) {
     const box = new Box3().setFromObject(gltf.scene);
     const size = new Vector3();
     box.getSize(size);
@@ -31,7 +32,6 @@ function Bottle({ targetRotationY, isDragging }: BottleProps) {
     const targetHeight = 2.0;
     const scale = targetHeight / longest;
     gltf.scene.scale.setScalar(scale);
-
     gltf.scene.traverse((obj: Object3D) => {
       const mesh = obj as Mesh;
       if (mesh.isMesh) {
@@ -39,7 +39,8 @@ function Bottle({ targetRotationY, isDragging }: BottleProps) {
         mesh.receiveShadow = true;
       }
     });
-  }, [gltf.scene]);
+    preparedRef.current = true;
+  }
 
   useFrame((_, dt) => {
     const g = groupRef.current;
