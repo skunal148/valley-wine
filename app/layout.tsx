@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Libre_Caslon_Text, Hanken_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { AgeGate } from "@/components/ui/AgeGate";
+import { CustomCursor } from "@/components/ui/CustomCursor.client";
 import { PageTransition } from "@/components/ui/PageTransition.client";
 import { buildMetadata } from "@/lib/seo/metadata";
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="bg-surface font-sans text-on-surface antialiased">
         <PageTransition>{children}</PageTransition>
         <AgeGate />
+        <CustomCursor />
         <Analytics />
       </body>
     </html>
