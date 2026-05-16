@@ -78,22 +78,16 @@ function Beat({
       aria-label={`Chapter ${index + 1}: ${beat.heading}`}
     >
       {kicker && (
-        <motion.p
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, margin: "-30% 0px -30% 0px" }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-6 text-label-caps uppercase text-secondary"
-        >
+        <p className="mb-6 text-label-caps uppercase text-secondary">
           {kicker}
-        </motion.p>
+        </p>
       )}
       <motion.h2
         initial={reduce ? false : { opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, margin: "-30% 0px -30% 0px" }}
         transition={{ duration: 0.7, delay: kicker ? 0.15 : 0, ease: [0.22, 1, 0.36, 1] }}
-        className="font-display text-headline-md leading-tight md:text-display-lg-mobile"
+        className="font-display text-display-lg-mobile leading-[1.05] md:text-display-lg"
       >
         {beat.heading}
       </motion.h2>
@@ -102,7 +96,7 @@ function Beat({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, margin: "-30% 0px -30% 0px" }}
         transition={{ duration: 0.7, delay: kicker ? 0.3 : 0.15, ease: [0.22, 1, 0.36, 1] }}
-        className="mt-6 max-w-prose text-body-lg text-on-surface-variant"
+        className="mt-8 max-w-prose text-headline-sm text-on-surface-variant md:text-headline-md"
       >
         {beat.body}
       </motion.p>
