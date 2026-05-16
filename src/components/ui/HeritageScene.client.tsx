@@ -1,78 +1,57 @@
 "use client";
 
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
-import {
-  Center,
-  Environment,
-  ContactShadows,
-  MeshTransmissionMaterial,
-} from "@react-three/drei";
+import { Center, Environment, ContactShadows } from "@react-three/drei";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import {
-  Box3,
-  CatmullRomCurve3,
-  LatheGeometry,
-  MathUtils,
-  Vector2,
-  Vector3,
-} from "three";
+import { Box3, MathUtils, Vector3 } from "three";
 import type { Group, Mesh, Object3D, PerspectiveCamera } from "three";
 
-const MODEL_URL = "/3D/jack_daniels_whiskey_no.7_bottle.glb";
+const BOTTLE_URL = "/3D/jack_daniels_whiskey_no.7_bottle.glb";
+const GLASS_URL = "/3D/glass.glb";
 
 interface SceneProps {
   scrollRef: { current: number };
 }
 
+const BOTTLE_X = -0.85;
+const GLASS_X = 0.9;
+
 /**
- * Maps total scroll progress (0-1 through the heritage container) to the
- * choreography for the bottle and the glass.
- *
- * - 0.00 -> 0.40: bottle slowly rotates around Y, glass off to the side empty
- * - 0.40 -> 0.55: bottle tilts X toward the glass (the "pour" pose)
- * - 0.40 -> 0.55: glass liquid fills from 0 to 1
- * - 0.55 -> 0.70: bottle untilts back to upright
- * - 0.70 -> 1.00: both sit side by side, slow Y rotation continues
+ * Scroll progress (0-1 through the heritage container) -> scene state.
+ * Bottle stays put and slowly rotates around Y. Glass scales in mid-page
+ * and the liquid level rises through the middle beats.
  */
 function choreography(p: number) {
-  // Linear remap with clamp.
   const lerpClamp = (from: number, to: number, t0: number, t1: number) =>
     MathUtils.lerp(from, to, MathUtils.clamp((p - t0) / (t1 - t0), 0, 1));
 
-  const rotationY = p * Math.PI * 1.5; // 1.5 full turns across the page
-  const tiltStart = lerpClamp(0, Math.PI / 2.6, 0.4, 0.55);
-  const tiltEnd = lerpClamp(0, Math.PI / 2.6, 0.55, 0.7);
-  const tiltX = tiltStart - tiltEnd;
+  const rotationY = p * Math.PI * 1.2;
+  const glassReveal = lerpClamp(0, 1, 0.2, 0.32);
+  const fill = lerpClamp(0, 1, 0.42, 0.72);
+  return { rotationY, glassReveal, fill };
+}
 
-  // Bottle drifts laterally into "pour" position over the pour phase.
-  const bottleX = lerpClamp(-0.8, -0.2, 0.35, 0.55);
-  const glassReveal = MathUtils.clamp((p - 0.25) / 0.1, 0, 1);
-  const glassX = 0.9;
-  const fill = MathUtils.clamp((p - 0.4) / 0.15, 0, 1);
-
-  return { rotationY, tiltX, bottleX, glassReveal, glassX, fill };
+/** Normalize a GLB so its tallest axis is `targetHeight` world units. */
+function normalize(scene: Object3D, targetHeight: number) {
+  const box = new Box3().setFromObject(scene);
+  const size = new Vector3();
+  box.getSize(size);
+  const longest = Math.max(size.x, size.y, size.z);
+  scene.scale.setScalar(targetHeight / longest);
+  scene.traverse((obj: Object3D) => {
+    const m = obj as Mesh;
+    if (m.isMesh) m.castShadow = true;
+  });
 }
 
 function Bottle({ scrollRef }: SceneProps) {
   const groupRef = useRef<Group>(null);
-  const gltf = useLoader(GLTFLoader, MODEL_URL);
+  const gltf = useLoader(GLTFLoader, BOTTLE_URL);
   const preparedRef = useRef(false);
 
   if (gltf.scene && !preparedRef.current) {
-    const box = new Box3().setFromObject(gltf.scene);
-    const size = new Vector3();
-    box.getSize(size);
-    const longest = Math.max(size.x, size.y, size.z);
-    const targetHeight = 2.0;
-    const scale = targetHeight / longest;
-    gltf.scene.scale.setScalar(scale);
-    gltf.scene.traverse((obj: Object3D) => {
-      const mesh = obj as Mesh;
-      if (mesh.isMesh) {
-        mesh.castShadow = true;
-      }
-    });
+    normalize(gltf.scene, 2.0);
     preparedRef.current = true;
   }
 
@@ -80,10 +59,8 @@ function Bottle({ scrollRef }: SceneProps) {
     const g = groupRef.current;
     if (!g) return;
     const c = choreography(scrollRef.current);
-    g.position.x = MathUtils.lerp(g.position.x, c.bottleX, 0.1);
-    // Tilt the bottle around the lip of its base so the "pour" pivots from
-    // the neck end naturally rather than its mass center.
-    g.rotation.z = MathUtils.lerp(g.rotation.z, c.tiltX, 0.1);
+    g.position.x = BOTTLE_X;
+    g.position.y = 0;
     g.rotation.y = MathUtils.lerp(g.rotation.y, c.rotationY, 0.1);
   });
 
@@ -97,73 +74,58 @@ function Bottle({ scrollRef }: SceneProps) {
 }
 
 /**
- * Procedural rocks glass. A LatheGeometry built from the glass silhouette,
- * with a thinner inner cylinder rendered as transparent amber for the
- * liquid level.
+ * The glass model from public/3D/glass.glb. We measure its bounding box to
+ * place its base on the same world Y as the bottle, then scale in via the
+ * reveal animation. The "liquid level" is rendered as a thin disk on top of
+ * a cylinder we extrude inside the glass, growing in Y from the base up.
  */
 function Glass({ scrollRef }: SceneProps) {
   const groupRef = useRef<Group>(null);
   const liquidRef = useRef<Mesh>(null);
+  const gltf = useLoader(GLTFLoader, GLASS_URL);
+  const preparedRef = useRef(false);
+  const glassHeightRef = useRef(1);
 
-  // Lathe profile: from base out, up the wall, slight inward at the rim.
-  // y units are world units; the glass interior bottom is at y≈0.05.
-  const profile = [
-    new Vector2(0.0, 0.0),
-    new Vector2(0.42, 0.0),
-    new Vector2(0.46, 0.05),
-    new Vector2(0.5, 0.2),
-    new Vector2(0.52, 0.45),
-    new Vector2(0.54, 0.75),
-    new Vector2(0.52, 1.05),
-  ];
-  const glassGeo = new LatheGeometry(profile, 48);
-
-  // Liquid base sits at y=0.05 (just above glass base). Max fill height
-  // reaches y≈0.85 — well below the rim so it reads as a poured drink,
-  // not a brimming glass.
-  const LIQUID_BASE_Y = 0.05;
-  const LIQUID_MAX_HEIGHT = 0.8;
+  if (gltf.scene && !preparedRef.current) {
+    normalize(gltf.scene, 1.2);
+    // After scaling, re-measure to find the glass's vertical extent so we
+    // can size the liquid cylinder to fit inside without spilling out.
+    const box = new Box3().setFromObject(gltf.scene);
+    const size = new Vector3();
+    box.getSize(size);
+    glassHeightRef.current = size.y;
+    preparedRef.current = true;
+  }
 
   useFrame(() => {
     const g = groupRef.current;
     if (!g) return;
     const c = choreography(scrollRef.current);
-    // Scale-in from 0 to 1 over the reveal window.
     const s = MathUtils.lerp(0.0001, 1, c.glassReveal);
     g.scale.setScalar(s);
-    g.position.x = MathUtils.lerp(g.position.x, c.glassX, 0.1);
+    g.position.x = GLASS_X;
+    // Sit the glass on the same ground plane as the bottle.
     g.position.y = -1.0;
-    // Liquid grows from the base upward by scaling height + repositioning
-    // so the bottom stays anchored at LIQUID_BASE_Y.
-    const liquidMesh = liquidRef.current;
-    if (liquidMesh) {
-      const targetHeight = Math.max(0.001, c.fill * LIQUID_MAX_HEIGHT);
-      const currentHeight = liquidMesh.scale.y;
-      const newHeight = MathUtils.lerp(currentHeight, targetHeight, 0.15);
-      liquidMesh.scale.y = newHeight;
-      liquidMesh.position.y = LIQUID_BASE_Y + newHeight * 0.5;
+
+    const liquid = liquidRef.current;
+    if (liquid) {
+      // Fill within ~80% of the glass height so it never breaches the rim.
+      const maxFill = glassHeightRef.current * 0.8;
+      const target = Math.max(0.0001, c.fill * maxFill);
+      const next = MathUtils.lerp(liquid.scale.y, target, 0.15);
+      liquid.scale.y = next;
+      // Liquid base sits ~5% above the glass base.
+      liquid.position.y = 0.05 + next * 0.5;
     }
   });
 
   return (
     <group ref={groupRef}>
-      <mesh geometry={glassGeo}>
-        <MeshTransmissionMaterial
-          transmission={1}
-          thickness={0.15}
-          roughness={0.05}
-          ior={1.5}
-          chromaticAberration={0.04}
-          distortion={0.05}
-          distortionScale={0.2}
-          temporalDistortion={0}
-          samples={4}
-          resolution={256}
-        />
-      </mesh>
-      {/* Liquid: a unit-height cylinder, scaled along Y from the base up. */}
+      <primitive object={gltf.scene} />
+      {/* Whiskey: cylinder grows from the base upward. Radius tuned to sit
+          just inside the glass walls of this particular GLB. */}
       <mesh ref={liquidRef}>
-        <cylinderGeometry args={[0.46, 0.42, 1, 32]} />
+        <cylinderGeometry args={[0.32, 0.3, 1, 32]} />
         <meshPhysicalMaterial
           color="#b86a1a"
           roughness={0.25}
@@ -179,45 +141,11 @@ function Glass({ scrollRef }: SceneProps) {
   );
 }
 
-/** Pour stream: a thin curved tube from the bottle neck down to the glass,
- *  visible only during the pour window. Lightweight tube along a curve. */
-function PourStream({ scrollRef }: SceneProps) {
-  const meshRef = useRef<Mesh>(null);
-
-  // A short downward arc from a fixed origin (approx bottle neck) to glass rim.
-  const curve = new CatmullRomCurve3([
-    new Vector3(-0.15, 0.5, 0),
-    new Vector3(0.3, 0.15, 0),
-    new Vector3(0.78, -0.15, 0),
-  ]);
-
-  useFrame(() => {
-    const m = meshRef.current;
-    if (!m) return;
-    const c = choreography(scrollRef.current);
-    // Visible only mid-pour. Fade via material opacity.
-    const visible = MathUtils.clamp((c.fill > 0 ? 1 : 0) * (1 - Math.abs(c.fill - 0.5) * 2), 0, 1);
-    const mat = m.material as { opacity: number; transparent: boolean };
-    mat.opacity = visible;
-    mat.transparent = true;
-    m.visible = visible > 0.01;
-  });
-
-  return (
-    <mesh ref={meshRef}>
-      <tubeGeometry args={[curve, 24, 0.025, 8, false]} />
-      <meshStandardMaterial color="#b66a1a" transparent opacity={0} />
-    </mesh>
-  );
-}
-
 function CameraFit() {
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
   const size = useThree((s) => s.size);
   useEffect(() => {
     if (!camera.isPerspectiveCamera) return;
-    // Frame ~3.5 world units of vertical visible height so bottle + glass + pour
-    // all sit comfortably with room to breathe.
     const visibleHeight = 3.6;
     const fovRad = (camera.fov * Math.PI) / 180;
     const distance = visibleHeight / (2 * Math.tan(fovRad / 2));
@@ -259,11 +187,10 @@ export function HeritageScene({ scrollRef }: SceneProps) {
         <Suspense fallback={null}>
           <Bottle scrollRef={scrollRef} />
           <Glass scrollRef={scrollRef} />
-          <PourStream scrollRef={scrollRef} />
           <Environment preset="warehouse" />
           <ContactShadows
             position={[0, -1.05, 0]}
-            opacity={0.35}
+            opacity={0.3}
             scale={5}
             blur={2.4}
             far={1.6}
