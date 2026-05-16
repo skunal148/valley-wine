@@ -12,7 +12,10 @@ export function TopNav() {
     <header className="border-secondary/20 bg-surface/60 fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md">
       <Container>
         <div className="flex h-16 items-center justify-between">
-          <Link href="/" className="font-display text-headline-sm leading-none text-on-surface">
+          <Link
+            href="/"
+            className="font-display text-headline-sm leading-none text-on-surface transition-colors duration-300 hover:text-secondary"
+          >
             Valley Wine &amp; Spirits
           </Link>
           <nav aria-label="Main" className="hidden gap-8 md:flex">
@@ -20,7 +23,7 @@ export function TopNav() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="text-label-caps uppercase text-on-surface-variant transition-colors duration-300 hover:text-secondary"
+                className="relative text-label-caps uppercase text-on-surface-variant transition-colors duration-300 hover:text-secondary after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-secondary after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100"
               >
                 {l.label}
               </Link>
@@ -29,7 +32,7 @@ export function TopNav() {
           <div className="hidden items-center gap-4 md:flex">
             <Link
               href="/admin"
-              className="text-on-surface-variant transition-colors duration-300 hover:text-secondary"
+              className="text-on-surface-variant transition-[color,transform] duration-300 ease-out hover:scale-110 hover:text-secondary active:scale-95"
               aria-label="Admin sign-in"
             >
               <svg
@@ -48,7 +51,7 @@ export function TopNav() {
             </Link>
             <Link
               href="/reserve"
-              className="text-on-surface-variant transition-colors duration-300 hover:text-secondary"
+              className="text-on-surface-variant transition-[color,transform] duration-300 ease-out hover:scale-110 hover:text-secondary active:scale-95"
               aria-label="Your collection"
             >
               <svg
