@@ -1,46 +1,36 @@
 "use client";
 
-import { Canvas, useFrame, useLoader } from "@react-three/fiber";
-import { Environment, ContactShadows } from "@react-three/drei";
-import { Suspense, useRef, useEffect, useState } from "react";
+import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
+import { Environment, ContactShadows, Center } from "@react-three/drei";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import type { Group, Object3D, Mesh } from "three";
+import type { Group, Object3D, Mesh, PerspectiveCamera } from "three";
 import { Box3, MathUtils, Vector3 } from "three";
 
 const MODEL_URL = "/3D/jack_daniels_whiskey_no.7_bottle.glb";
 
 interface BottleProps {
-  mouseX: { current: number };
-  mouseY: { current: number };
+  // Driven by drag input: the value we want the bottle to settle at on the Y axis.
+  targetRotationY: { current: number };
+  // True while the user is dragging — pauses the gentle auto-rotation.
+  isDragging: { current: boolean };
 }
 
-function Bottle({ mouseX, mouseY }: BottleProps) {
+function Bottle({ targetRotationY, isDragging }: BottleProps) {
   const groupRef = useRef<Group>(null);
   const gltf = useLoader(GLTFLoader, MODEL_URL);
 
-  // Center, scale-normalize, and make materials look like glass+amber.
+  // Scale the GLB to a known world height. Centering is handled by <Center>
+  // so we don't have to compute the model's pivot ourselves.
   useEffect(() => {
     if (!gltf.scene) return;
     const box = new Box3().setFromObject(gltf.scene);
     const size = new Vector3();
     box.getSize(size);
-    const center = new Vector3();
-    box.getCenter(center);
-
-    // Scale so the bottle's tallest axis ~= 2.0 world units. Smaller
-    // than the visible camera frustum so the auto-rotation never lets
-    // the corners clip the canvas edges.
     const longest = Math.max(size.x, size.y, size.z);
     const targetHeight = 2.0;
     const scale = targetHeight / longest;
     gltf.scene.scale.setScalar(scale);
-    // Center horizontally + depth; nudge down slightly so the bottle
-    // reads "grounded" with breathing room above for the cap.
-    gltf.scene.position.set(
-      -center.x * scale,
-      -center.y * scale - 0.15,
-      -center.z * scale,
-    );
 
     gltf.scene.traverse((obj: Object3D) => {
       const mesh = obj as Mesh;
@@ -54,40 +44,82 @@ function Bottle({ mouseX, mouseY }: BottleProps) {
   useFrame((_, dt) => {
     const g = groupRef.current;
     if (!g) return;
-    // Continuous slow auto-rotate so the bottle never feels static.
-    g.rotation.y += dt * 0.08;
-    // Mouse-driven tilt overlays the rotation.
-    const targetTiltX = mouseY.current * 0.18;
-    const targetTiltZ = -mouseX.current * 0.1;
-    g.rotation.x = MathUtils.lerp(g.rotation.x, targetTiltX, 0.05);
-    g.rotation.z = MathUtils.lerp(g.rotation.z, targetTiltZ, 0.05);
+    if (!isDragging.current) {
+      targetRotationY.current += dt * 0.08;
+    }
+    g.rotation.y = MathUtils.lerp(g.rotation.y, targetRotationY.current, 0.12);
   });
 
   return (
     <group ref={groupRef}>
-      <primitive object={gltf.scene} />
+      <Center>
+        <primitive object={gltf.scene} />
+      </Center>
     </group>
   );
 }
 
-export function WhiskeyBottle3D() {
-  const mouseX = useRef(0);
-  const mouseY = useRef(0);
-  const [ready, setReady] = useState(false);
+/**
+ * Adjusts the camera distance so the bottle always occupies the same
+ * fraction of the canvas height, no matter what the canvas's actual
+ * pixel size is. Re-runs whenever the canvas resizes.
+ */
+function ResponsiveCameraFit({ targetFill = 0.78 }: { targetFill?: number }) {
+  const camera = useThree((s) => s.camera) as PerspectiveCamera;
+  const size = useThree((s) => s.size);
 
   useEffect(() => {
-    function onMove(e: MouseEvent) {
-      const x = (e.clientX / window.innerWidth) * 2 - 1;
-      const y = (e.clientY / window.innerHeight) * 2 - 1;
-      mouseX.current = x;
-      mouseY.current = y;
-    }
-    window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
-  }, []);
+    if (!camera.isPerspectiveCamera) return;
+    const bottleHeight = 2.0;
+    const visibleHeight = bottleHeight / targetFill;
+    const fovRad = (camera.fov * Math.PI) / 180;
+    const distance = visibleHeight / (2 * Math.tan(fovRad / 2));
+    camera.position.set(0, 0, distance);
+    camera.lookAt(0, 0, 0);
+    camera.updateProjectionMatrix();
+  }, [camera, size.width, size.height, targetFill]);
+
+  return null;
+}
+
+export function WhiskeyBottle3D() {
+  const targetRotationY = useRef(0);
+  const isDragging = useRef(false);
+  const lastPointerX = useRef(0);
+  const [grabbing, setGrabbing] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  function onPointerDown(e: React.PointerEvent<HTMLDivElement>) {
+    isDragging.current = true;
+    lastPointerX.current = e.clientX;
+    setGrabbing(true);
+    (e.target as Element).setPointerCapture?.(e.pointerId);
+  }
+
+  function onPointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    if (!isDragging.current) return;
+    const dx = e.clientX - lastPointerX.current;
+    lastPointerX.current = e.clientX;
+    // 0.01 rad per pixel — full rotation in ~600px of drag, feels natural.
+    targetRotationY.current += dx * 0.01;
+  }
+
+  function onPointerUp(e: React.PointerEvent<HTMLDivElement>) {
+    isDragging.current = false;
+    setGrabbing(false);
+    (e.target as Element).releasePointerCapture?.(e.pointerId);
+  }
 
   return (
-    <div className="relative h-full w-full">
+    <div
+      className={`relative h-full w-full touch-none select-none ${
+        grabbing ? "cursor-grabbing" : "cursor-grab"
+      }`}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerUp}
+    >
       <Canvas
         camera={{ position: [0, 0.1, 6], fov: 30 }}
         dpr={[1, 2]}
@@ -97,8 +129,9 @@ export function WhiskeyBottle3D() {
         <ambientLight intensity={0.35} />
         <directionalLight position={[5, 6, 4]} intensity={1.4} castShadow />
         <directionalLight position={[-4, 2, -3]} intensity={0.5} color="#ffb060" />
+        <ResponsiveCameraFit targetFill={0.78} />
         <Suspense fallback={null}>
-          <Bottle mouseX={mouseX} mouseY={mouseY} />
+          <Bottle targetRotationY={targetRotationY} isDragging={isDragging} />
           <Environment preset="warehouse" />
           <ContactShadows
             position={[0, -1.2, 0]}
@@ -109,7 +142,6 @@ export function WhiskeyBottle3D() {
           />
         </Suspense>
       </Canvas>
-      {/* Loading shimmer until the canvas is ready */}
       {!ready && (
         <div
           aria-hidden

@@ -18,7 +18,7 @@ interface Props {
 export function HeroSection(props: Props) {
   return (
     <section
-      className="relative flex min-h-[80vh] items-center overflow-hidden"
+      className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden pt-16"
       aria-labelledby="hero-headline"
     >
       <div
@@ -28,7 +28,7 @@ export function HeroSection(props: Props) {
       <Container className="relative z-10">
         <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12">
           <HeroContent {...props} align="left" />
-          <div className="relative h-[60vh] min-h-[420px] w-full md:h-[70vh]">
+          <div className="relative mx-auto aspect-[4/5] w-full max-h-[min(70vh,640px)] max-w-[clamp(320px,40vw,520px)]">
             <WhiskeyBottle3DMount />
           </div>
         </div>
