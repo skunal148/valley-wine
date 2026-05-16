@@ -21,7 +21,7 @@ type ButtonProps = BaseProps & {
 type LinkProps = BaseProps & { href: string; onClick?: never; type?: never; disabled?: never };
 
 const base =
-  "inline-flex items-center justify-center font-sans text-button-text uppercase transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-not-allowed disabled:opacity-40";
+  "group relative inline-flex items-center justify-center font-sans text-button-text uppercase transition-[transform,color,background-color,border-color,box-shadow] duration-300 ease-out will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:transform-none";
 
 const sizes: Record<Size, string> = {
   md: "px-6 py-3.5",
@@ -29,10 +29,11 @@ const sizes: Record<Size, string> = {
 };
 
 const variants: Record<Variant, string> = {
-  primary: "bg-secondary text-on-secondary hover:bg-tertiary rounded",
+  primary:
+    "rounded bg-secondary text-on-secondary shadow-sm hover:-translate-y-0.5 hover:bg-tertiary hover:shadow-lg hover:shadow-secondary/30 active:translate-y-0 active:scale-[0.98] active:shadow-sm",
   ghost:
-    "bg-transparent text-on-surface border border-on-surface hover:border-secondary hover:text-secondary rounded",
-  icon: "bg-transparent text-on-surface hover:text-secondary p-2 rounded",
+    "rounded border border-on-surface bg-transparent text-on-surface hover:-translate-y-0.5 hover:border-secondary hover:bg-secondary/5 hover:text-secondary hover:shadow-md hover:shadow-secondary/15 active:translate-y-0 active:scale-[0.98]",
+  icon: "rounded bg-transparent p-2 text-on-surface hover:scale-110 hover:text-secondary active:scale-95",
 };
 
 export function Button(props: ButtonProps | LinkProps) {
