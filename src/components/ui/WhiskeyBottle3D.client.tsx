@@ -44,8 +44,11 @@ function Bottle({ targetRotationY, isDragging }: BottleProps) {
   useFrame((_, dt) => {
     const g = groupRef.current;
     if (!g) return;
+    // Clamp dt so a long tab-blur or off-screen pause doesn't fling the
+    // bottle several full turns on the first resumed frame.
+    const clamped = Math.min(dt, 1 / 30);
     if (!isDragging.current) {
-      targetRotationY.current += dt * 0.08;
+      targetRotationY.current += clamped * 0.08;
     }
     g.rotation.y = MathUtils.lerp(g.rotation.y, targetRotationY.current, 0.12);
   });
@@ -88,6 +91,22 @@ export function WhiskeyBottle3D() {
   const lastPointerX = useRef(0);
   const [grabbing, setGrabbing] = useState(false);
   const [ready, setReady] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  // "always" while hero is on screen, "never" otherwise — pauses R3F's
+  // requestAnimationFrame loop entirely when the bottle isn't visible
+  // so scrolling back doesn't have to wake a throttled GPU canvas.
+  const [frameloop, setFrameloop] = useState<"always" | "never">("always");
+
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setFrameloop(entry.isIntersecting ? "always" : "never"),
+      { threshold: 0 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   function onPointerDown(e: React.PointerEvent<HTMLDivElement>) {
     isDragging.current = true;
@@ -112,6 +131,7 @@ export function WhiskeyBottle3D() {
 
   return (
     <div
+      ref={wrapperRef}
       className={`relative h-full w-full touch-none select-none ${
         grabbing ? "cursor-grabbing" : "cursor-grab"
       }`}
@@ -124,12 +144,13 @@ export function WhiskeyBottle3D() {
         camera={{ position: [0, 0.1, 6], fov: 30 }}
         dpr={[1, 2]}
         gl={{ antialias: true, alpha: true }}
+        frameloop={frameloop}
         onCreated={() => setReady(true)}
       >
         <ambientLight intensity={0.35} />
         <directionalLight position={[5, 6, 4]} intensity={1.4} castShadow />
         <directionalLight position={[-4, 2, -3]} intensity={0.5} color="#ffb060" />
-        <ResponsiveCameraFit targetFill={0.78} />
+        <ResponsiveCameraFit targetFill={0.62} />
         <Suspense fallback={null}>
           <Bottle targetRotationY={targetRotationY} isDragging={isDragging} />
           <Environment preset="warehouse" />

@@ -1,5 +1,6 @@
 import { Container } from "./Container";
 import { HeroContent } from "./HeroContent.client";
+import { HeroVideoBackdrop } from "./HeroVideoBackdrop.client";
 import { WhiskeyBottle3DMount } from "./WhiskeyBottle3DMount.client";
 
 interface CTA {
@@ -21,18 +22,7 @@ export function HeroSection(props: Props) {
       className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden pt-16"
       aria-labelledby="hero-headline"
     >
-      <video
-        aria-hidden
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-        poster="/hero/whiskey-hero.webp"
-        className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-2xl"
-      >
-        <source src="/video/whiskey.mp4" type="video/mp4" />
-      </video>
+      <HeroVideoBackdrop />
       <div
         aria-hidden
         className="absolute inset-0 bg-surface/40"
