@@ -46,7 +46,7 @@ function Glass({ scrollRef }: SceneProps) {
     const size = new Vector3();
     box.getSize(size);
     const longest = Math.max(size.x, size.y, size.z) || 1;
-    gltf.scene.scale.setScalar(2.2 / longest);
+    gltf.scene.scale.setScalar(1.4 / longest);
     gltf.scene.traverse((obj: Object3D) => {
       const m = obj as Mesh;
       if (m.isMesh) m.castShadow = true;
