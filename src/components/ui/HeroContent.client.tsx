@@ -15,9 +15,17 @@ interface Props {
   subhead: string;
   primaryCta: CTA;
   secondaryCta: CTA;
+  align?: "center" | "left";
 }
 
-export function HeroContent({ kicker, headline, subhead, primaryCta, secondaryCta }: Props) {
+export function HeroContent({
+  kicker,
+  headline,
+  subhead,
+  primaryCta,
+  secondaryCta,
+  align = "center",
+}: Props) {
   const reduce = useReducedMotion();
   const skipInitial = reduce;
 
@@ -27,8 +35,17 @@ export function HeroContent({ kicker, headline, subhead, primaryCta, secondaryCt
   const transition = (delay: number) =>
     skipInitial ? { duration: 0 } : { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const };
 
+  const isLeft = align === "left";
+  const wrapper = isLeft ? "max-w-xl text-left" : "mx-auto max-w-2xl text-center";
+  const subheadCls = isLeft
+    ? "mt-6 max-w-xl text-body-lg text-on-surface-variant"
+    : "mx-auto mt-6 max-w-xl text-body-lg text-on-surface-variant";
+  const ctaCls = isLeft
+    ? "mt-10 flex flex-wrap gap-4"
+    : "mt-10 flex flex-wrap justify-center gap-4";
+
   return (
-    <div className="mx-auto max-w-2xl text-center">
+    <div className={wrapper}>
       <motion.span
         {...item}
         transition={transition(0)}
@@ -46,18 +63,10 @@ export function HeroContent({ kicker, headline, subhead, primaryCta, secondaryCt
           <MotionWords text={headline} stagger={0.09} delay={0.15} standalone />
         )}
       </h1>
-      <motion.p
-        {...item}
-        transition={transition(0.8)}
-        className="mx-auto mt-6 max-w-xl text-body-lg text-on-surface-variant"
-      >
+      <motion.p {...item} transition={transition(0.8)} className={subheadCls}>
         {subhead}
       </motion.p>
-      <motion.div
-        {...item}
-        transition={transition(0.95)}
-        className="mt-10 flex flex-wrap justify-center gap-4"
-      >
+      <motion.div {...item} transition={transition(0.95)} className={ctaCls}>
         <Button href={primaryCta.href} variant="primary">
           {primaryCta.label}
         </Button>
