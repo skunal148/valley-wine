@@ -4,6 +4,7 @@ import { Libre_Caslon_Text, Hanken_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { AgeGate } from "@/components/ui/AgeGate";
 import { CustomCursor } from "@/components/ui/CustomCursor.client";
+import { IntroVideo } from "@/components/ui/IntroVideo.client";
 import { PageTransition } from "@/components/ui/PageTransition.client";
 import { buildMetadata } from "@/lib/seo/metadata";
 
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <PageTransition>{children}</PageTransition>
         <AgeGate />
         <CustomCursor />
+        <IntroVideo />
         <Analytics />
       </body>
     </html>
