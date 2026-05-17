@@ -17,6 +17,22 @@ import type {
 const BARREL_URL = "/3D/beer_barrel.glb";
 const GLASS_URL = "/3D/glass.glb";
 
+// Glass stays centered in the column.
+const GLASS_OFFSET_X = 0;
+
+// Barrel shifted right so its tap (which sticks out to the left of the
+// barrel's body, given the current rotation rig) lands directly above
+// the centered glass — liquid then reads as flowing through the tap
+// into the glass.
+const BARREL_OFFSET_X = 0.4;
+
+// Approximate tap-tip in scene-local space, eyeballed from the barrel's
+// rotation rig with the offset above applied. If the rotation prop on
+// the Barrel group changes, retune these.
+const TAP_TIP_LOCAL = new Vector3(0.05, 0.5, 0.05);
+const STREAM_UP = new Vector3(0, 1, 0);
+const STREAM_DIR = new Vector3();
+
 interface SceneProps {
   scrollRef: { current: number };
 }
@@ -93,7 +109,7 @@ function Barrel() {
   const offsetRef = useRef(new Vector3());
 
   if (gltf.scene && !gltf.scene.userData.__heritagePrepared) {
-    const { center } = fitAndMeasure(gltf.scene, 1.05);
+    const { center } = fitAndMeasure(gltf.scene, 1.45);
     gltf.scene.userData.__heritageCenter = center.clone();
     gltf.scene.traverse((obj) => {
       const m = obj as Mesh;
@@ -113,10 +129,12 @@ function Barrel() {
     g.rotation.x = Math.sin(state.clock.elapsedTime * 0.5) * 0.05;
   });
 
-  // Sits directly above the glass, rotated 90° on Y so we see the
-  // staves, with the bung-tap on the underside aimed at the glass mouth.
+  // Sits above the glass with the staves curving across the front and
+  // the brass tap rotated to point straight down at the glass mouth —
+  // first turn around Y so we see the side of the cask, then around X
+  // so the tap side (originally aimed sideways) faces the floor.
   return (
-    <group position={[0, 0.85, 0]} rotation={[0, Math.PI / 2, Math.PI]}>
+    <group position={[BARREL_OFFSET_X, 0.7, 1]} rotation={[Math.PI / -2, Math.PI / 2, Math.PI / 2]}>
       <group ref={groupRef} position={offsetRef.current.clone().multiplyScalar(-1)}>
         <primitive object={gltf.scene} />
       </group>
@@ -139,7 +157,7 @@ function Glass({ scrollRef }: SceneProps) {
   const lastFillTimeRef = useRef(-1000);
 
   if (gltf.scene && !gltf.scene.userData.__heritagePrepared) {
-    const { size, box, center } = fitAndMeasure(gltf.scene, 1.1);
+    const { size, box, center } = fitAndMeasure(gltf.scene, 0.5);
     gltf.scene.userData.__heritageCenter = center.clone();
     gltf.scene.userData.__heritageInterior = {
       // Pull the liquid in from the inside wall so the glass refracts a
@@ -239,41 +257,64 @@ function Glass({ scrollRef }: SceneProps) {
     mat.attenuationDistance = 0.25 - eased * 0.18;
     mat.thickness = 0.4 + eased * 0.3;
 
-    // Pour stream: a thin tapered cylinder from above into the liquid
-    // surface. Width and length both scale with how actively the reader
-    // is filling. Stops short of full so we don't double-thick the rim.
+    // Pour stream: connects the barrel's tap tip to the liquid surface
+    // so the visual reads as "whiskey running through the tap into the
+    // glass". The tap's world position is hand-tuned to the rotated
+    // barrel rig (changing the barrel rotation breaks this anchor).
     if (stream) {
       const streamMat = stream.material as MeshPhysicalMaterial;
       streamMat.color.copy(colorRef.current);
       streamMat.attenuationColor.copy(colorRef.current).multiplyScalar(0.45);
-      const visible = pourActivity > 0.05 && eased < 0.98;
+      // Always visible while there's any pour to make — width swells on
+      // active scrolling and falls to a thin drip when the reader pauses.
+      const visible = eased > 0.02 && eased < 0.98;
       stream.visible = visible;
       if (visible) {
-        // Surface of the liquid in local glass coords:
+        const widthScale = 0.45 + pourActivity * 0.55;
+        // Glass surface point in the same parent-group local space the
+        // stream lives in (the Glass outer group, position [0, -0.3, 0]).
         const surfaceY =
           interior.current.bottomY + interior.current.height * liq.scale.y;
-        // Source somewhere above the glass mouth — fixed Y so the stream
-        // gets shorter as the glass fills.
-        const sourceY = interior.current.bottomY + interior.current.height * 1.4;
-        const length = Math.max(0.02, sourceY - surfaceY);
-        stream.scale.set(pourActivity, length, pourActivity);
-        stream.position.y = (sourceY + surfaceY) / 2;
-        // Subtle horizontal jitter so it reads as falling liquid not a
-        // dipstick.
-        stream.position.x = Math.sin(t * 18) * 0.004;
-        stream.position.z = Math.cos(t * 14) * 0.004;
+        const glassX = GLASS_OFFSET_X;
+        // Tap tip in the same local space as the glass surface. Eyeballed
+        // from the barrel rotation rig; nudge if the rotation changes.
+        const tapX = TAP_TIP_LOCAL.x;
+        const tapY = TAP_TIP_LOCAL.y;
+        const tapZ = TAP_TIP_LOCAL.z;
+
+        const dx = glassX - tapX;
+        const dy = surfaceY - tapY;
+        const dz = 0 - tapZ;
+        const length = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        // Cylinder's default axis is Y; quaternion to rotate (0,1,0) onto
+        // the vector from tap → glass surface. We use a math helper on
+        // the stream mesh itself so we don't allocate per frame.
+        STREAM_DIR.set(dx, dy, dz).normalize();
+        stream.quaternion.setFromUnitVectors(STREAM_UP, STREAM_DIR);
+        stream.scale.set(widthScale, length, widthScale);
+        stream.position.set(
+          (tapX + glassX) / 2 + Math.sin(t * 18) * 0.003,
+          (tapY + surfaceY) / 2,
+          tapZ / 2 + Math.cos(t * 14) * 0.003,
+        );
       }
     }
   });
 
   return (
     <group position={[0, -0.3, 0]}>
-      <group position={offsetRef.current.clone().multiplyScalar(-1)}>
+      <group
+        position={[
+          GLASS_OFFSET_X - offsetRef.current.x,
+          -offsetRef.current.y,
+          -offsetRef.current.z,
+        ]}
+      >
         <primitive object={gltf.scene} />
       </group>
       <mesh
         ref={liquidRef}
-        position={[0, interior.current.bottomY, 0]}
+        position={[GLASS_OFFSET_X, interior.current.bottomY, 0]}
         scale={[1, 0.0001, 1]}
         visible={false}
         castShadow
