@@ -96,11 +96,36 @@ export function IntroVideo() {
     <div
       data-intro-video
       aria-hidden
-      className={`fixed inset-0 z-[10500] overflow-hidden bg-black transition-opacity ease-out ${
+      className={`fixed inset-0 z-[10500] overflow-hidden bg-surface transition-opacity ease-out ${
         isOuting ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
       style={{ transitionDuration: `${OUTRO_FADE_MS}ms` }}
     >
+      {/* SVG filter: maps each pixel's brightness to its alpha so the
+          video's white studio background becomes fully transparent while
+          the dark bottle and red wine splash stay opaque. Out_a is
+          1 - (R+G+B)/3, then sharpened with feComponentTransfer's gamma
+          so mid-grays don't bleed too much. */}
+      <svg
+        aria-hidden
+        style={{ position: "absolute", width: 0, height: 0 }}
+      >
+        <defs>
+          <filter id="intro-knockout-white">
+            <feColorMatrix
+              type="matrix"
+              values="
+                1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                -0.333 -0.333 -0.333 0 1.05"
+            />
+            <feComponentTransfer>
+              <feFuncA type="gamma" amplitude="1" exponent="0.6" offset="0" />
+            </feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
       {/* Faint film-grain panel — pure CSS, kept extremely subtle. */}
       <div className="pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-overlay [background-image:url('data:image/svg+xml;utf8,<svg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22200%22%20height=%22200%22><filter%20id=%22n%22><feTurbulence%20type=%22fractalNoise%22%20baseFrequency=%220.9%22/></filter><rect%20width=%22100%25%22%20height=%22100%25%22%20filter=%22url(%23n)%22%20opacity=%220.6%22/></svg>')]" />
 
@@ -139,7 +164,7 @@ export function IntroVideo() {
       >
         <video
           ref={videoRef}
-          className="max-h-full max-w-full"
+          className="max-h-full max-w-full [filter:url(#intro-knockout-white)_contrast(1.05)_saturate(1.25)]"
           src={VIDEO_SRC}
           muted
           playsInline
@@ -147,9 +172,9 @@ export function IntroVideo() {
           onEnded={beginOutro}
           onError={beginOutro}
         />
-        {/* Vignette: softens the bright video edges into the surrounding
-            black. Pointer-events-none so it doesn't eat the skip click. */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_45%,_black_100%)]" />
+        {/* Soft warm pool behind the cutout subject — gives the bottle a
+            stage to land on instead of floating in dead surface. */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_50%_55%,_rgba(122,84,40,0.18)_0%,_transparent_60%)]" />
       </div>
 
       {/* Skip Intro. Hidden during the brand reveal so the experience
