@@ -1,98 +1,167 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 
 const SESSION_KEY = "vws_intro_played";
 const VIDEO_SRC = "/video/mp_.mp4";
 
+const BRAND_HOLD_MS = 1300;
+const SKIP_REVEAL_MS = 2400;
+const OUTRO_FADE_MS = 800;
+const STALL_FALLBACK_MS = 13_000;
+
+type Phase = "brand" | "video" | "outro" | "done";
+
 /**
- * First-load intro: full-bleed video that plays once per browser session and
- * fades into the site. We dismiss on three triggers — video ended, user
- * clicked Skip, or a hard fallback timer in case the video stalls — so the
- * site is always reachable.
+ * First-visit cinematic intro. The reader sees:
+ *   1. Black canvas with a slow wordmark fade-in (~400ms)
+ *   2. Wordmark holds for a beat (~1.3s total)
+ *   3. Crossfade to the looping 720p clip, letterboxed on black with a
+ *      vignette so the bright video edges bleed into the surface
+ *   4. Skip Intro button fades in after ~2.4s — never visible while the
+ *      wordmark is establishing the experience
+ *   5. When the video ends, the whole layer fades to reveal the site
  *
- * sessionStorage is the gate: a fresh tab plays it again, but in-app
- * navigations (history pushes within the SPA) don't trigger another replay.
- *
- * Rendered above the AgeGate (z-[10000]) and CustomCursor (z-[10001]) so it
- * owns the screen until it dismisses itself.
+ * sessionStorage gates repeat plays within the same tab so internal
+ * navigations don't replay the intro. A hard fallback timer dismisses
+ * the layer if the video stalls or autoplay is refused outright.
  */
 export function IntroVideo() {
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [dismissing, setDismissing] = useState(false);
+  const [phase, setPhase] = useState<Phase>("brand");
+  const [showSkip, setShowSkip] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
+  const finish = useCallback(() => {
+    try {
+      sessionStorage.setItem(SESSION_KEY, "1");
+    } catch {
+      /* private mode — no-op */
+    }
+    // Allow the outro fade to play before unmounting so the site doesn't
+    // pop in behind a still-opaque layer.
+    window.setTimeout(() => setVisible(false), OUTRO_FADE_MS + 100);
+  }, []);
+
+  const beginOutro = useCallback(() => {
+    setPhase((current) => {
+      if (current === "outro" || current === "done") return current;
+      finish();
+      return "outro";
+    });
+  }, [finish]);
+
+  // Decide whether to show the intro at all, and lock body scroll while
+  // it owns the screen.
   useEffect(() => {
     setMounted(true);
     if (typeof window === "undefined") return;
     try {
       if (sessionStorage.getItem(SESSION_KEY)) return;
     } catch {
-      // sessionStorage can throw in private mode — fall through and show
-      // the intro; it's not the end of the world if a private-mode user
-      // sees it on every nav.
+      /* fall through and show */
     }
     setVisible(true);
-    // Lock page scroll so the video has the screen.
-    const prevOverflow = document.body.style.overflow;
+    const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prev;
     };
   }, []);
 
-  // Hard fallback: if the video never reports ended (network stall, codec
-  // issue, autoplay refused), dismiss after 10s so the site is reachable.
+  // Drive the phase progression once we're visible.
   useEffect(() => {
     if (!visible) return;
-    const timer = window.setTimeout(() => dismiss(), 10_000);
-    return () => window.clearTimeout(timer);
-  }, [visible]);
-
-  function dismiss() {
-    if (dismissing) return;
-    setDismissing(true);
-    try {
-      sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      /* private mode — no-op */
-    }
-    // After the fade-out transition, unmount.
-    window.setTimeout(() => setVisible(false), 600);
-  }
+    const brandTimer = window.setTimeout(() => {
+      setPhase("video");
+      // Try to start playback; autoplay-with-muted is allowed in modern
+      // browsers but private-mode quirks can still reject the call.
+      videoRef.current?.play().catch(() => beginOutro());
+    }, BRAND_HOLD_MS);
+    const skipTimer = window.setTimeout(() => setShowSkip(true), SKIP_REVEAL_MS);
+    const stallTimer = window.setTimeout(() => beginOutro(), STALL_FALLBACK_MS);
+    return () => {
+      window.clearTimeout(brandTimer);
+      window.clearTimeout(skipTimer);
+      window.clearTimeout(stallTimer);
+    };
+  }, [visible, beginOutro]);
 
   if (!mounted || !visible) return null;
 
+  const isOuting = phase === "outro" || phase === "done";
+
   return (
     <div
-      aria-hidden
       data-intro-video
-      className={`fixed inset-0 z-[10500] bg-black transition-opacity duration-500 ${
-        dismissing ? "pointer-events-none opacity-0" : "opacity-100"
+      aria-hidden
+      className={`fixed inset-0 z-[10500] overflow-hidden bg-black transition-opacity ease-out ${
+        isOuting ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
-      onClick={dismiss}
+      style={{ transitionDuration: `${OUTRO_FADE_MS}ms` }}
     >
-      <video
-        ref={videoRef}
-        className="h-full w-full object-cover"
-        src={VIDEO_SRC}
-        autoPlay
-        muted
-        playsInline
-        preload="auto"
-        onEnded={dismiss}
-        onError={dismiss}
-      />
+      {/* Faint film-grain panel — pure CSS, kept extremely subtle. */}
+      <div className="pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-overlay [background-image:url('data:image/svg+xml;utf8,<svg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22200%22%20height=%22200%22><filter%20id=%22n%22><feTurbulence%20type=%22fractalNoise%22%20baseFrequency=%220.9%22/></filter><rect%20width=%22100%25%22%20height=%22100%25%22%20filter=%22url(%23n)%22%20opacity=%220.6%22/></svg>')]" />
+
+      {/* Wordmark layer: visible during the brand phase, fades out as the
+          video fades in. Translates subtly upward on exit so the eye
+          carries through to the video. */}
+      <div
+        className={`absolute inset-0 flex flex-col items-center justify-center px-6 text-center transition-all duration-700 ease-out ${
+          phase === "brand"
+            ? "translate-y-0 opacity-100"
+            : "-translate-y-2 opacity-0"
+        }`}
+      >
+        <p className="text-label-caps uppercase text-secondary [letter-spacing:0.5em]">
+          Established
+        </p>
+        <h1 className="mt-6 font-display text-display-lg-mobile font-normal leading-[1.05] text-on-surface md:text-display-lg">
+          Valley Wine
+          <br />
+          <span className="italic text-on-surface-variant">&amp; Spirits</span>
+        </h1>
+        <div className="mt-6 h-px w-12 bg-secondary/60" />
+        <p className="mt-6 text-label-caps uppercase text-on-surface-variant [letter-spacing:0.4em]">
+          Naugatuck · 1942
+        </p>
+      </div>
+
+      {/* Video layer: stays mounted from the start so it can pre-buffer,
+          but holds opacity 0 until the brand phase ends. object-contain
+          letterboxes on black instead of cropping the framed bottle. */}
+      <div
+        className={`absolute inset-0 flex items-center justify-center transition-opacity ease-out ${
+          phase === "video" ? "opacity-100" : "opacity-0"
+        }`}
+        style={{ transitionDuration: "900ms" }}
+      >
+        <video
+          ref={videoRef}
+          className="max-h-full max-w-full"
+          src={VIDEO_SRC}
+          muted
+          playsInline
+          preload="auto"
+          onEnded={beginOutro}
+          onError={beginOutro}
+        />
+        {/* Vignette: softens the bright video edges into the surrounding
+            black. Pointer-events-none so it doesn't eat the skip click. */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_45%,_black_100%)]" />
+      </div>
+
+      {/* Skip Intro. Hidden during the brand reveal so the experience
+          isn't undercut by chrome the moment it begins. */}
       <button
         type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          dismiss();
-        }}
-        className="absolute bottom-8 right-8 rounded border border-white/40 px-4 py-2 text-label-caps uppercase text-white/80 transition-colors duration-200 hover:border-white hover:text-white"
+        onClick={beginOutro}
+        className={`absolute bottom-10 right-10 rounded-sm border border-white/25 px-4 py-2 text-label-caps uppercase text-white/60 backdrop-blur-sm transition-all duration-500 ease-out hover:border-white/70 hover:text-white/95 [letter-spacing:0.25em] ${
+          showSkip && !isOuting ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+        }`}
       >
-        Skip
+        Skip intro
       </button>
     </div>
   );
