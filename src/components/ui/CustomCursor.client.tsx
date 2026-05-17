@@ -113,7 +113,7 @@ export function CustomCursor() {
       <div
         ref={dotWrapRef}
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[9999] opacity-0 mix-blend-difference"
+        className="pointer-events-none fixed left-0 top-0 z-[10001] opacity-0 mix-blend-difference"
         style={{ transform: "translate3d(-100px, -100px, 0)", willChange: "transform" }}
       >
         <div
@@ -124,7 +124,7 @@ export function CustomCursor() {
       <div
         ref={ringWrapRef}
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[9999] opacity-0 mix-blend-difference"
+        className="pointer-events-none fixed left-0 top-0 z-[10001] opacity-0 mix-blend-difference"
         style={{ transform: "translate3d(-100px, -100px, 0)", willChange: "transform" }}
       >
         <div

@@ -102,15 +102,17 @@ function Barrel() {
   useFrame((state) => {
     const g = groupRef.current;
     if (!g) return;
-    const t = state.clock.elapsedTime;
-    g.rotation.y = Math.sin(t * 0.22) * 0.18;
+    // Tiny axial wobble. Local axis after the outer Y-rotation runs
+    // through the barrel length, so this reads as the cask rocking
+    // gently in its cradle rather than spinning.
+    g.rotation.x = Math.sin(state.clock.elapsedTime * 0.4) * 0.04;
   });
 
-  // Outer transform = where the barrel sits in the scene; inner group
-  // applies the gentle sway. The negative offset cancels the GLB's own
-  // origin offset so position values read as the barrel's centroid.
+  // Outer transform = where the barrel sits in the scene; the Y rotation
+  // turns the model so we see the staves curving across the front —
+  // cellar-storage view — instead of staring at the round endface.
   return (
-    <group position={[-0.75, 0.45, 0.15]}>
+    <group position={[-0.7, 0.1, 0.15]} rotation={[0, Math.PI / 2, 0]}>
       <group ref={groupRef} position={offsetRef.current.clone().multiplyScalar(-1)}>
         <primitive object={gltf.scene} />
       </group>
