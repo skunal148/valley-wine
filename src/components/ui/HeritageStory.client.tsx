@@ -74,7 +74,7 @@ function Beat({
   const reduce = useReducedMotion();
   return (
     <section
-      className="flex min-h-[85vh] flex-col justify-center"
+      className="flex min-h-[55vh] flex-col justify-center md:min-h-[85vh]"
       aria-label={`Chapter ${index + 1}: ${beat.heading}`}
     >
       {kicker && (

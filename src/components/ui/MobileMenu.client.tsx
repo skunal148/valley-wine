@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 
@@ -10,6 +10,18 @@ interface Props {
 
 export function MobileMenu({ links }: Props) {
   const [open, setOpen] = useState(false);
+
+  // Lock body scroll while the menu is open so the page behind the overlay
+  // doesn't scroll under the user's finger.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
+
   return (
     <>
       <button
@@ -45,25 +57,29 @@ export function MobileMenu({ links }: Props) {
         aria-modal="true"
         aria-hidden={!open}
       >
-        <nav aria-label="Mobile" className="flex flex-col gap-6 py-8">
+        <nav aria-label="Mobile" className="flex flex-col gap-2 py-6">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="font-display text-headline-sm text-on-surface"
+              className="block py-3 font-display text-headline-md text-on-surface transition-colors duration-200 hover:text-secondary"
             >
               {l.label}
             </Link>
           ))}
-          <div className="mt-4 flex gap-4 border-t border-outline-variant pt-6 text-label-caps uppercase">
-            <Link href="/admin" onClick={() => setOpen(false)} className="text-on-surface-variant">
+          <div className="mt-4 flex flex-col gap-1 border-t border-outline-variant pt-4">
+            <Link
+              href="/admin"
+              onClick={() => setOpen(false)}
+              className="block py-3 text-label-caps uppercase text-on-surface-variant transition-colors duration-200 hover:text-secondary"
+            >
               Admin sign-in
             </Link>
             <Link
               href="/reserve"
               onClick={() => setOpen(false)}
-              className="text-on-surface-variant"
+              className="block py-3 text-label-caps uppercase text-on-surface-variant transition-colors duration-200 hover:text-secondary"
             >
               Your collection
             </Link>

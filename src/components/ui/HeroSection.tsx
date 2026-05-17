@@ -32,9 +32,9 @@ export function HeroSection(props: Props) {
         className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,_transparent_0%,_var(--surface)_85%)]"
       />
       <Container className="relative z-10">
-        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12">
+        <div className="grid items-center gap-6 md:grid-cols-2 md:gap-12">
           <HeroContent {...props} align="left" />
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[clamp(320px,min(40vw,56vh),520px)]">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[clamp(260px,min(40vw,40vh),520px)]">
             <WhiskeyBottle3DMount />
           </div>
         </div>
