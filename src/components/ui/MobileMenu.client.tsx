@@ -50,7 +50,7 @@ export function MobileMenu({ links }: Props) {
       </button>
       <div
         className={cn(
-          "fixed inset-0 top-16 z-40 bg-surface px-margin-mobile transition-opacity duration-300 md:hidden",
+          "fixed inset-0 top-16 z-40 overflow-y-auto bg-[rgba(18,20,18,0.92)] px-margin-mobile backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-300 supports-[backdrop-filter]:bg-[rgba(18,20,18,0.7)] md:hidden",
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
         )}
         role="dialog"
