@@ -13,9 +13,24 @@ interface BottleProps {
   targetRotationY: { current: number };
   // True while the user is dragging — pauses the gentle auto-rotation.
   isDragging: { current: boolean };
+  // True while the cursor is anywhere inside the canvas wrapper. Pauses
+  // the idle spin so the visitor can read the label, and switches the
+  // bottle into "lean toward cursor" mode.
+  isHovering: { current: boolean };
+  // Cursor offset from the wrapper's center, normalized to -1..1. Read
+  // every frame to derive the lean target — we don't subscribe to React
+  // state here so cursor moves don't trigger re-renders.
+  cursorOffset: { current: { x: number; y: number } };
 }
 
-function Bottle({ targetRotationY, isDragging }: BottleProps) {
+const MAX_LEAN_RAD = 0.18; // ~10° — enough to read, not enough to look manic.
+
+function Bottle({
+  targetRotationY,
+  isDragging,
+  isHovering,
+  cursorOffset,
+}: BottleProps) {
   const groupRef = useRef<Group>(null);
   const gltf = useGLTF(MODEL_URL);
   const preparedRef = useRef(false);
@@ -47,10 +62,25 @@ function Bottle({ targetRotationY, isDragging }: BottleProps) {
     // Clamp dt so a long tab-blur or off-screen pause doesn't fling the
     // bottle several full turns on the first resumed frame.
     const clamped = Math.min(dt, 1 / 30);
-    if (!isDragging.current) {
+
+    // Auto-rotate only while the visitor is neither dragging nor hovering;
+    // hover should hold the bottle steady so the label is readable.
+    if (!isDragging.current && !isHovering.current) {
       targetRotationY.current += clamped * 0.08;
     }
     g.rotation.y = MathUtils.lerp(g.rotation.y, targetRotationY.current, 0.12);
+
+    // Cursor-magnetic lean: target tilt is proportional to cursor offset
+    // when hovering, and zero (snap-back) when not. Lerp toward the target
+    // so the bottle eases rather than jumps as the cursor enters.
+    const targetTiltZ = isHovering.current
+      ? -cursorOffset.current.x * MAX_LEAN_RAD
+      : 0;
+    const targetTiltX = isHovering.current
+      ? cursorOffset.current.y * MAX_LEAN_RAD
+      : 0;
+    g.rotation.z = MathUtils.lerp(g.rotation.z, targetTiltZ, 0.12);
+    g.rotation.x = MathUtils.lerp(g.rotation.x, targetTiltX, 0.12);
   });
 
   return (
@@ -89,6 +119,8 @@ export function WhiskeyBottle3D() {
   const targetRotationY = useRef(0);
   const isDragging = useRef(false);
   const lastPointerX = useRef(0);
+  const isHovering = useRef(false);
+  const cursorOffset = useRef({ x: 0, y: 0 });
   const [grabbing, setGrabbing] = useState(false);
   const [ready, setReady] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -116,6 +148,16 @@ export function WhiskeyBottle3D() {
   }
 
   function onPointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    // Update the normalized cursor offset (-1..1) every move so the lean
+    // can follow even when the visitor isn't dragging.
+    const el = wrapperRef.current;
+    if (el) {
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      cursorOffset.current.x = Math.max(-1, Math.min(1, (e.clientX - cx) / (r.width / 2)));
+      cursorOffset.current.y = Math.max(-1, Math.min(1, (e.clientY - cy) / (r.height / 2)));
+    }
     if (!isDragging.current) return;
     const dx = e.clientX - lastPointerX.current;
     lastPointerX.current = e.clientX;
@@ -129,6 +171,18 @@ export function WhiskeyBottle3D() {
     (e.target as Element).releasePointerCapture?.(e.pointerId);
   }
 
+  function onPointerEnter() {
+    isHovering.current = true;
+  }
+
+  function onPointerLeave(e: React.PointerEvent<HTMLDivElement>) {
+    isHovering.current = false;
+    // Release drag if the cursor leaves the wrapper while pressed — the
+    // bottle would otherwise stay "grabbed" until a stray pointerup fires
+    // somewhere else.
+    if (isDragging.current) onPointerUp(e);
+  }
+
   return (
     <div
       ref={wrapperRef}
@@ -139,6 +193,8 @@ export function WhiskeyBottle3D() {
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
     >
       <Canvas
         camera={{ position: [0, 0.1, 6], fov: 30 }}
@@ -152,7 +208,12 @@ export function WhiskeyBottle3D() {
         <directionalLight position={[-4, 2, -3]} intensity={0.5} color="#ffb060" />
         <ResponsiveCameraFit targetFill={0.78} />
         <Suspense fallback={null}>
-          <Bottle targetRotationY={targetRotationY} isDragging={isDragging} />
+          <Bottle
+            targetRotationY={targetRotationY}
+            isDragging={isDragging}
+            isHovering={isHovering}
+            cursorOffset={cursorOffset}
+          />
           <Environment preset="warehouse" />
           <ContactShadows
             position={[0, -1.2, 0]}
