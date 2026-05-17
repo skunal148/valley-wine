@@ -7,12 +7,14 @@ import { Box3, Color, MathUtils, Vector3 } from "three";
 import type {
   BufferAttribute,
   CylinderGeometry,
+  Group,
   Mesh,
   MeshPhysicalMaterial,
   Object3D,
   PerspectiveCamera,
 } from "three";
 
+const BARREL_URL = "/3D/beer_barrel.glb";
 const GLASS_URL = "/3D/glass.glb";
 
 interface SceneProps {
@@ -85,6 +87,43 @@ function noise2(x: number, z: number, t: number) {
   );
 }
 
+function Barrel() {
+  const gltf = useGLTF(BARREL_URL);
+  const groupRef = useRef<Group>(null);
+  const offsetRef = useRef(new Vector3());
+
+  if (gltf.scene && !gltf.scene.userData.__heritagePrepared) {
+    const { center } = fitAndMeasure(gltf.scene, 1.05);
+    gltf.scene.userData.__heritageCenter = center.clone();
+    gltf.scene.traverse((obj) => {
+      const m = obj as Mesh;
+      if (m.isMesh) m.castShadow = true;
+    });
+    gltf.scene.userData.__heritagePrepared = true;
+  }
+  if (gltf.scene?.userData.__heritageCenter) {
+    offsetRef.current.copy(gltf.scene.userData.__heritageCenter as Vector3);
+  }
+
+  useFrame((state) => {
+    const g = groupRef.current;
+    if (!g) return;
+    // Small rocking — the barrel is suspended above the glass; gentle
+    // wobble sells the "it's about to pour" feeling without spinning.
+    g.rotation.x = Math.sin(state.clock.elapsedTime * 0.5) * 0.05;
+  });
+
+  // Sits directly above the glass, rotated 90° on Y so we see the
+  // staves, with the bung-tap on the underside aimed at the glass mouth.
+  return (
+    <group position={[0, 0.85, 0]} rotation={[0, Math.PI / 2, Math.PI]}>
+      <group ref={groupRef} position={offsetRef.current.clone().multiplyScalar(-1)}>
+        <primitive object={gltf.scene} />
+      </group>
+    </group>
+  );
+}
+
 function Glass({ scrollRef }: SceneProps) {
   const gltf = useGLTF(GLASS_URL);
   const liquidRef = useRef<Mesh>(null);
@@ -100,7 +139,7 @@ function Glass({ scrollRef }: SceneProps) {
   const lastFillTimeRef = useRef(-1000);
 
   if (gltf.scene && !gltf.scene.userData.__heritagePrepared) {
-    const { size, box, center } = fitAndMeasure(gltf.scene, 1.5);
+    const { size, box, center } = fitAndMeasure(gltf.scene, 1.1);
     gltf.scene.userData.__heritageCenter = center.clone();
     gltf.scene.userData.__heritageInterior = {
       // Pull the liquid in from the inside wall so the glass refracts a
@@ -228,7 +267,7 @@ function Glass({ scrollRef }: SceneProps) {
   });
 
   return (
-    <group position={[0, -0.15, 0]}>
+    <group position={[0, -0.3, 0]}>
       <group position={offsetRef.current.clone().multiplyScalar(-1)}>
         <primitive object={gltf.scene} />
       </group>
@@ -283,8 +322,8 @@ function CameraFit() {
   const size = useThree((s) => s.size);
   useEffect(() => {
     if (!camera.isPerspectiveCamera) return;
-    // Just the glass now — frame tighter than the previous two-prop scene.
-    const visibleHeight = 2.4;
+    // Barrel sits above the glass, so the scene is taller than wide.
+    const visibleHeight = 3.0;
     const fovRad = (camera.fov * Math.PI) / 180;
     const distance = visibleHeight / (2 * Math.tan(fovRad / 2));
     camera.position.set(0, 0.35, distance);
@@ -326,6 +365,7 @@ export function HeritageScene({ scrollRef }: SceneProps) {
             the amber glows instead of looking like opaque paint. */}
         <pointLight position={[0, -1, 1.2]} intensity={0.8} color="#ffcc88" distance={3} />
         <Suspense fallback={null}>
+          <Barrel />
           <Glass scrollRef={scrollRef} />
           <Environment preset="warehouse" />
           <ContactShadows
@@ -341,4 +381,5 @@ export function HeritageScene({ scrollRef }: SceneProps) {
   );
 }
 
+useGLTF.preload(BARREL_URL);
 useGLTF.preload(GLASS_URL);
