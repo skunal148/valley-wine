@@ -79,6 +79,37 @@ export function HeroContent({
           </Button>
         </MagneticWrap>
       </motion.div>
+      {/* Credibility ribbon — three facts about the shop, set in display
+          serif with caps subtitles. Reads like a magazine pull-quote and
+          gives the hero substance beyond the headline. */}
+      <motion.dl
+        {...item}
+        transition={transition(1.1)}
+        className={
+          isLeft
+            ? "mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-outline-variant pt-6"
+            : "mx-auto mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-outline-variant pt-6"
+        }
+      >
+        <div>
+          <dt className="font-display text-headline-md text-secondary">1942</dt>
+          <dd className="mt-1 text-label-caps uppercase text-on-surface-variant">
+            On the block
+          </dd>
+        </div>
+        <div>
+          <dt className="font-display text-headline-md text-secondary">30</dt>
+          <dd className="mt-1 text-label-caps uppercase text-on-surface-variant">
+            Hand-picked labels
+          </dd>
+        </div>
+        <div>
+          <dt className="font-display text-headline-md text-secondary">3rd</dt>
+          <dd className="mt-1 text-label-caps uppercase text-on-surface-variant">
+            Generation behind the counter
+          </dd>
+        </div>
+      </motion.dl>
     </div>
   );
 }

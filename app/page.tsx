@@ -6,8 +6,10 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Container } from "@/components/ui/Container";
 import { GoogleMap } from "@/components/ui/GoogleMap";
 import { MotionStagger, MotionStaggerItem } from "@/components/ui/MotionStagger";
+import { FeaturesStrip } from "@/components/ui/FeaturesStrip";
+import { CategoryGrid } from "@/components/ui/CategoryGrid";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { getFeaturedProducts } from "@/lib/db/products";
+import { getFeaturedProducts, getAllAvailableProducts } from "@/lib/db/products";
 import hero from "@/content/hero.json";
 import store from "@/content/store.json";
 
@@ -15,7 +17,15 @@ export const metadata = buildMetadata({ path: "/" });
 export const revalidate = 3600;
 
 export default async function HomePage() {
-  const featured = await getFeaturedProducts();
+  const [featured, allAvailable] = await Promise.all([
+    getFeaturedProducts(),
+    getAllAvailableProducts(),
+  ]);
+  const categoryCounts: Record<string, number> = {};
+  for (const p of allAvailable) {
+    categoryCounts[p.category] = (categoryCounts[p.category] ?? 0) + 1;
+  }
+
   return (
     <>
       <TopNav />
@@ -27,6 +37,26 @@ export default async function HomePage() {
           primaryCta={hero.primaryCta}
           secondaryCta={hero.secondaryCta}
         />
+
+        <FeaturesStrip />
+
+        {/* Front-door discovery — three category tiles into /collections */}
+        <section className="py-section-sm md:py-section">
+          <Container>
+            <MotionStagger stagger={0.12}>
+              <MotionStaggerItem>
+                <SectionHeading
+                  eyebrow="Browse by category"
+                  headline="A small, considered shelf."
+                  align="center"
+                />
+              </MotionStaggerItem>
+              <MotionStaggerItem className="mt-10">
+                <CategoryGrid counts={categoryCounts} />
+              </MotionStaggerItem>
+            </MotionStagger>
+          </Container>
+        </section>
 
         {/* Featured section */}
         <section className="py-section-sm md:py-section">
