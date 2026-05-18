@@ -47,6 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             it's a third-party embed so it carries Sketchfab branding,
             ~2s of cold-load latency, and an outbound network request. */}
         <div id="intro-loader" aria-hidden>
+          {/*
           <div className="relative aspect-video w-full max-w-[min(80vw,calc(80vh*16/9))] overflow-hidden">
             <iframe
               title="Wine Pouring Animation"
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               className="h-full w-full border-0"
             />
           </div>
+          */}
           <p className="mt-8 text-label-caps uppercase text-secondary [letter-spacing:0.5em]">
             Valley Wine &amp; Spirits
           </p>

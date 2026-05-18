@@ -24,12 +24,12 @@ const GLASS_OFFSET_X = 0;
 // barrel's body, given the current rotation rig) lands directly above
 // the centered glass — liquid then reads as flowing through the tap
 // into the glass.
-const BARREL_OFFSET_X = 0.4;
+const BARREL_OFFSET_X = 0.42;
 
 // Approximate tap-tip in scene-local space, eyeballed from the barrel's
 // rotation rig with the offset above applied. If the rotation prop on
 // the Barrel group changes, retune these.
-const TAP_TIP_LOCAL = new Vector3(0.05, 0.5, 0.05);
+const TAP_TIP_LOCAL = new Vector3(-0.01, 0.85, -0.1);
 const STREAM_UP = new Vector3(0, 1, 0);
 const STREAM_DIR = new Vector3();
 
@@ -109,7 +109,7 @@ function Barrel() {
   const offsetRef = useRef(new Vector3());
 
   if (gltf.scene && !gltf.scene.userData.__heritagePrepared) {
-    const { center } = fitAndMeasure(gltf.scene, 1.45);
+    const { center } = fitAndMeasure(gltf.scene, 1.1);
     gltf.scene.userData.__heritageCenter = center.clone();
     gltf.scene.traverse((obj) => {
       const m = obj as Mesh;
@@ -120,14 +120,6 @@ function Barrel() {
   if (gltf.scene?.userData.__heritageCenter) {
     offsetRef.current.copy(gltf.scene.userData.__heritageCenter as Vector3);
   }
-
-  useFrame((state) => {
-    const g = groupRef.current;
-    if (!g) return;
-    // Small rocking — the barrel is suspended above the glass; gentle
-    // wobble sells the "it's about to pour" feeling without spinning.
-    g.rotation.x = Math.sin(state.clock.elapsedTime * 0.5) * 0.05;
-  });
 
   // Sits above the glass with the staves curving across the front and
   // the brass tap rotated to point straight down at the glass mouth —

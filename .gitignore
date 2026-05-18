@@ -37,3 +37,8 @@ playwright-report/
 # Verification screenshots
 _verify/
 _verify-screenshots.mjs
+
+# Ad-hoc verify / observe scripts (Playwright-driven, throwaway)
+_verify-*.mjs
+_observe/
+_observe-*.mjs

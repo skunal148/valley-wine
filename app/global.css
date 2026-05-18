@@ -47,6 +47,33 @@ html {
   scroll-behavior: auto;
 }
 
+/* Intro loader: rendered server-side so it's on the very first paint.
+   The inline head script sets `intro-played` on <html> before paint if
+   sessionStorage already has the flag, so returning visitors never see
+   it flash again. The client dismiss component fades it out after the
+   hold window. */
+#intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: var(--surface);
+  color: var(--on-surface);
+  opacity: 1;
+  transition: opacity 700ms ease-out;
+}
+#intro-loader[data-dismissing="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+:root.intro-played #intro-loader {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
