@@ -16,13 +16,20 @@ export function ProductCard({ product, showCategory = false }: Props) {
   const tiltRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
 
-  const eyebrow = product.featured
-    ? "RARE FIND"
-    : product.region
-      ? product.region.toUpperCase()
-      : showCategory
-        ? product.category
-        : null;
+  const eyebrow = product.region
+    ? product.region.toUpperCase()
+    : showCategory
+      ? product.category
+      : null;
+
+  // Merchandising tag, single slot so the card doesn't get noisy. "New"
+  // takes priority because it's the more time-sensitive signal; bottles
+  // older than the window fall back to "Staff pick" when featured.
+  const tag = product.isNew
+    ? { label: "New this week", tone: "new" as const }
+    : product.featured
+      ? { label: "Staff pick", tone: "pick" as const }
+      : null;
 
   function onMove(e: React.MouseEvent<HTMLDivElement>) {
     const el = tiltRef.current;
@@ -62,9 +69,15 @@ export function ProductCard({ product, showCategory = false }: Props) {
         className="relative aspect-[3/4] overflow-hidden rounded bg-surface-container will-change-transform"
         style={{ transformStyle: "preserve-3d" }}
       >
-        {product.featured && (
-          <span className="absolute left-4 top-4 z-10 inline-flex items-center rounded-sm border border-secondary px-2 py-1 text-label-caps uppercase text-secondary">
-            Rare find
+        {tag && (
+          <span
+            className={
+              tag.tone === "new"
+                ? "absolute left-4 top-4 z-10 inline-flex items-center rounded-sm bg-secondary px-2 py-1 text-label-caps uppercase text-on-secondary"
+                : "absolute left-4 top-4 z-10 inline-flex items-center rounded-sm border border-secondary px-2 py-1 text-label-caps uppercase text-secondary"
+            }
+          >
+            {tag.label}
           </span>
         )}
         <div ref={imageRef} className="absolute inset-0 will-change-transform">

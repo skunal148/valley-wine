@@ -23,7 +23,12 @@ export interface ProductView {
   tastingNose: string | null;
   tastingPalate: string | null;
   tastingFinish: string | null;
+  // True when the row was inserted within the merchandising window
+  // (last 14 days). Drives the "New" tag on product cards.
+  isNew: boolean;
 }
+
+const NEW_WINDOW_MS = 14 * 24 * 60 * 60 * 1000;
 
 export interface ProductFilter {
   category?: "WINE" | "SPIRIT" | "BEER";
@@ -67,6 +72,7 @@ function toView(row: ProductRow): ProductView {
     tastingNose: row.tastingNose,
     tastingPalate: row.tastingPalate,
     tastingFinish: row.tastingFinish,
+    isNew: Date.now() - row.createdAt.getTime() < NEW_WINDOW_MS,
   };
 }
 

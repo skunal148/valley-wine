@@ -75,6 +75,9 @@ describe("getFeaturedProducts", () => {
         tastingNose: null,
         tastingPalate: null,
         tastingFinish: null,
+        // baseRow's createdAt is 2026-01-01, well outside the 14-day
+        // merchandising window, so isNew is false here.
+        isNew: false,
       },
     ]);
   });
